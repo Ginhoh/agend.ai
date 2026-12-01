@@ -1,40 +1,14 @@
-17/11/2026 : 09:48:04 | INFO | CHAMADA | listar_barbeiros | args=() kwargs={}
-17/11/2026 : 09:48:04 | INFO | CHAMADA | listar_servicos | args=() kwargs={}
-17/11/2026 : 09:48:04 | INFO | OK        | listar_barbeiros | 1 ms | retorno={1: 'Carlos Silva | Ativo', 2: 'Fernando Souza | Ativo', 3: 'Adonias Lima | Ativo'}
-17/11/2026 : 09:48:04 | INFO | OK        | listar_servicos | 1 ms | retorno={1: 'Corte de Cabelo | 30min | R$35.00', 2: 'Barba | 20min | R$23.00', 3: 'Corte + Barba | 50min | R$55.00'}
-17/11/2026 : 09:48:09 | INFO | CHAMADA | agendamentos_disponiveis_dia_por_barbeiro | args=() kwargs={'barbeiro_id': 1, 'data': '19/11/2026'}
-17/11/2026 : 09:48:09 | INFO | CHAMADA | agendamentos_disponiveis_dia_por_barbeiro | args=() kwargs={'barbeiro_id': 3, 'data': '19/11/2026'}
-17/11/2026 : 09:48:09 | INFO | OK        | agendamentos_disponiveis_dia_por_barbeiro | 11 ms | retorno=['19/11/2026 09:00', '19/11/2026 09:30', '19/11/2026 10:00', '19/11/2026 10:30', '19/11/2026 11:00', '19/11/2026 11:30', '19/11/2026 12:00', '19/11/2026 12:30', '19/11/2026 13:00', '19/11/2026 13:30', '19/11/2026 14:00', '19/11/2026 14:30', '19/11/2026 15:00', '19/11/2026 15:30', '19/11/2026 16:00',
-17/11/2026 : 09:48:09 | INFO | OK        | agendamentos_disponiveis_dia_por_barbeiro | 5 ms | retorno=['19/11/2026 09:00', '19/11/2026 09:30', '19/11/2026 10:00', '19/11/2026 10:30', '19/11/2026 11:00', '19/11/2026 11:30', '19/11/2026 12:00', '19/11/2026 12:30', '19/11/2026 13:00', '19/11/2026 13:30', '19/11/2026 14:00', '19/11/2026 14:30', '19/11/2026 15:00', '19/11/2026 15:30', '19/11/2026 16:00',
-17/11/2026 : 09:48:09 | INFO | CHAMADA | agendamentos_disponiveis_dia_por_barbeiro | args=() kwargs={'barbeiro_id': 2, 'data': '19/11/2026'}
-17/11/2026 : 09:48:09 | INFO | OK        | agendamentos_disponiveis_dia_por_barbeiro | 5 ms | retorno=['19/11/2026 10:00', '19/11/2026 10:30', '19/11/2026 11:00', '19/11/2026 11:30', '19/11/2026 12:00', '19/11/2026 12:30', '19/11/2026 13:00', '19/11/2026 13:30', '19/11/2026 14:00', '19/11/2026 14:30', '19/11/2026 15:00', '19/11/2026 15:30', '19/11/2026 16:00', '19/11/2026 16:30', '19/11/2026 17:00',
-17/11/2026 : 09:49:20 | INFO | CHAMADA | buscar_cliente_pelo_email | args=() kwargs={'email': 'cliente@exemplo.com'}
-17/11/2026 : 09:49:20 | INFO | OK        | buscar_cliente_pelo_email | 1 ms | retorno=Nome não encontrado
-17/11/2026 : 09:49:24 | INFO | CHAMADA | listar_clientes | args=() kwargs={}
-17/11/2026 : 09:49:24 | INFO | OK        | listar_clientes | 1 ms | retorno={1: ['Ana Beatriz Costa', 'ana.costa@email.com', '71988001001', '15/03/1995', 1], 2: ['Bruno Almeida', 'bruno.almeida@email.com', '71988001002', '22/07/1990', 1], 3: ['Camila Ferreira', 'camila.ferreira@email.com', '71988001003', '10/11/1998', 1], 4: ['Diego Santos', 'diego.santos@email.com', '71988
-17/11/2026 : 09:50:28 | INFO | CHAMADA | buscar_cliente_pelo_nome | args=() kwargs={'nome': 'Otávio Cardoso'}
-17/11/2026 : 09:50:28 | INFO | OK        | buscar_cliente_pelo_nome | 1 ms | retorno=15. Otávio Cardoso | otavio.cardoso@email.com | tel: 71988001015 | data de nascimento: 25/11/1987 | Ativo: True
-17/11/2026 : 09:50:31 | INFO | CHAMADA | agendamentos_disponiveis_dia_por_barbeiro | args=() kwargs={'barbeiro_id': 3, 'data': '19/11/2026'}
-17/11/2026 : 09:50:31 | INFO | OK        | agendamentos_disponiveis_dia_por_barbeiro | 4 ms | retorno=['19/11/2026 09:00', '19/11/2026 09:30', '19/11/2026 10:00', '19/11/2026 10:30', '19/11/2026 11:00', '19/11/2026 11:30', '19/11/2026 12:00', '19/11/2026 12:30', '19/11/2026 13:00', '19/11/2026 13:30', '19/11/2026 14:00', '19/11/2026 14:30', '19/11/2026 15:00', '19/11/2026 15:30', '19/11/2026 16:00',
-17/11/2026 : 09:50:34 | INFO | CHAMADA | buscar_barbeiro_pelo_nome | args=() kwargs={'nome': 'Otávio'}
-17/11/2026 : 09:50:34 | INFO | OK        | buscar_barbeiro_pelo_nome | 1 ms | retorno=Nome não encontrado
-17/11/2026 : 09:50:36 | INFO | CHAMADA | listar_barbeiros | args=() kwargs={}
-17/11/2026 : 09:50:36 | INFO | OK        | listar_barbeiros | 1 ms | retorno={1: 'Carlos Silva | Ativo', 2: 'Fernando Souza | Ativo', 3: 'Adonias Lima | Ativo'}
-17/11/2026 : 09:51:20 | INFO | CHAMADA | agendar_servico | args=() kwargs={'id_cliente': 15, 'barbeiro_id': 3, 'servico': 1, 'data_hora_inicio': '19/11/2026 16:30', 'data_hora_fim': '19/11/2026 17:00'}
-17/11/2026 : 09:51:20 | INFO | OK        | agendar_servico | 7 ms | retorno=Agendamento inserido com sucesso!
-17/11/2026 : 09:51:30 | INFO | CHAMADA | consultar_agendamento | args=() kwargs={'id': 16}
-17/11/2026 : 09:51:30 | INFO | OK        | consultar_agendamento | 3 ms | retorno=
-Id do Barbeiro: 1
-Id do Cliente: 3
-Serviço: 2
-Data: 10/09/2026 09:00
-Fim: 10/09/2026 09:20
-Status: confirmado
-17/11/2026 : 09:55:25 | INFO | CHAMADA | adicionar_servico | args=() kwargs={'nome': 'Platinação', 'duracao_minutos': 90, 'preco': 80.0}
-17/11/2026 : 09:55:25 | INFO | CHAMADA | adicionar_servico | args=() kwargs={'nome': 'Luzes', 'duracao_minutos': 90, 'preco': 60.0}
-17/11/2026 : 09:55:25 | INFO | OK        | adicionar_servico | 23 ms | retorno=Serviço inserido com sucesso!
-17/11/2026 : 09:55:25 | INFO | OK        | adicionar_servico | 38 ms | retorno=Serviço inserido com sucesso!
-17/11/2026 : 10:19:34 | INFO | CHAMADA | buscar_cliente_pelo_nome | args=() kwargs={'nome': 'Lucas'}
-17/11/2026 : 10:19:34 | INFO | OK        | buscar_cliente_pelo_nome | 2 ms | retorno=12. Lucas Barbosa | lucas.barbosa@email.com | tel: 71988001012 | data de nascimento: 01/10/1989 | Ativo: True
-17/11/2026 : 10:22:17 | INFO | CHAMADA | inativar_cliente_pelo_id_ | args=() kwargs={'id': 12}
-17/11/2026 : 10:22:17 | INFO | OK        | inativar_cliente_pelo_id_ | 8 ms | retorno=Cliente Inativado!
+30/11/2026 : 22:41:07 | INFO | CHAMADA | consultar_agendamento | args=() kwargs={'id': 50}
+30/11/2026 : 22:41:07 | INFO | OK        | consultar_agendamento | 6 ms | retorno=
+Id do Barbeiro: 3
+Id do Cliente: 10
+Serviço: 1
+Data: 05/12/2026 10:00
+Fim: 05/12/2026 10:30
+Status: Confirmado
+30/11/2026 : 22:41:25 | INFO | CHAMADA | listar_agendamento_cliente | args=() kwargs={'id_cliente': 10}
+30/11/2026 : 22:41:25 | INFO | OK        | listar_agendamento_cliente | 2 ms | retorno={1: '\nId do Barbeiro: 10\nId do Cliente: 3\nServiço: 2\nData: 08/09/2026 16:00\nFim: 08/09/2026 16:20\nStatus: concluido', 2: '\nId do Barbeiro: 10\nId do Cliente: 1\nServiço: 1\nData: 11/09/2026 17:00\nFim: 11/09/2026 17:30\nStatus: confirmado', 3: '\nId do Barbeiro: 10\nId do Cliente: 2\nServiço:
+30/11/2026 : 22:42:02 | INFO | CHAMADA | listar_agendamentos_dia | args=() kwargs={'data': '01/12/2026'}
+30/11/2026 : 22:42:02 | INFO | OK        | listar_agendamentos_dia | 5 ms | retorno={}
+30/11/2026 : 22:42:08 | INFO | CHAMADA | listar_agendamento_barbeiro | args=() kwargs={'barbeiro_id': 3}
+30/11/2026 : 22:42:08 | INFO | OK        | listar_agendamento_barbeiro | 3 ms | retorno={1: '\nId do Barbeiro: 3\nId do Cliente: 3\nServiço: 3\nData: 07/09/2026 09:30\nFim: 07/09/2026 10:20\nStatus: confirmado', 2: '\nId do Barbeiro: 7\nId do Cliente: 3\nServiço: 1\nData: 08/09/2026 10:00\nFim: 08/09/2026 10:30\nStatus: cancelado', 3: '\nId do Barbeiro: 10\nId do Cliente: 3\nServiço: 2

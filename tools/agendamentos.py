@@ -105,7 +105,7 @@ def agendamentos_function(mcp):
             id_cliente, barbeiro_id, servico, data_hora_inicio, data_hora_fim, status 
             FROM agendamentos WHERE id = (?)""",(id,))
             dados = cursor.fetchall()
-            for barbeiro_id, cliente_id, servico, data_inicio, data_final, status in dados:
+            for cliente_id, barbeiro_id, servico, data_inicio, data_final, status in dados:
                 output = f"""
 Id do Barbeiro: {barbeiro_id}
 Id do Cliente: {cliente_id}
@@ -121,9 +121,9 @@ Status: {status}"""
 
     @mcp.tool()
     @log_tool
-    def listar_agendamento_cliente(id_cliente: int) -> str:
+    def listar_agendamento_cliente(id_cliente: int) -> dict:
         """Lista agendamentos de um cliente (histórico/futuro)"""
-        output = "Não foi possível consultar o agendamento"
+        output = {}
         try:
             db = Connection('db.db')
             cursor = Cursor(db)
@@ -132,14 +132,17 @@ Status: {status}"""
             id_cliente, barbeiro_id, servico, data_hora_inicio, data_hora_fim, status 
             FROM agendamentos WHERE id_cliente = (?)""",(id_cliente,))
             dados = cursor.fetchall()
+            cont = 1
             for barbeiro_id, cliente_id, servico, data_inicio, data_final, status in dados:
-                output = f"""
+                compromisso = f"""
 Id do Barbeiro: {barbeiro_id}
 Id do Cliente: {cliente_id}
 Serviço: {servico}
 Data: {data_inicio}
 Fim: {data_final}
 Status: {status}"""
+                output[cont] = compromisso
+                cont +=1
         except Exception as e:
             return f"ERRO: {e}"
         finally:
@@ -149,9 +152,9 @@ Status: {status}"""
 
     @mcp.tool()
     @log_tool
-    def listar_agendamento_barbeiro(barbeiro_id: int) -> str:
+    def listar_agendamento_barbeiro(barbeiro_id: int) -> dict:
         """Lista agendamentos de um cliente (histórico/futuro)"""
-        output = "Não foi possível consultar o agendamento"
+        output = {}
         try:
             db = Connection('db.db')
             cursor = Cursor(db)
@@ -160,14 +163,17 @@ Status: {status}"""
             id_cliente, barbeiro_id, servico, data_hora_inicio, data_hora_fim, status 
             FROM agendamentos WHERE barbeiro_id = (?)""",(barbeiro_id,))
             dados = cursor.fetchall()
+            cont = 1
             for barbeiro_id, cliente_id, servico, data_inicio, data_final, status in dados:
-                output = f"""
+                compromisso = f"""
 Id do Barbeiro: {barbeiro_id}
 Id do Cliente: {cliente_id}
 Serviço: {servico}
 Data: {data_inicio}
 Fim: {data_final}
 Status: {status}"""
+                output[cont] = compromisso
+                cont +=1
         except Exception as e:
             return f"ERRO: {e}"
         finally:
