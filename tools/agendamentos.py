@@ -149,6 +149,36 @@ Status: {status}"""
             db.close()
             return output
 
+    @mcp.tool()
+    @log_tool
+    def ultimo_agendamento_cliente(id_cliente: int) -> str:
+        """Lista agendamentos de um cliente (histórico/futuro)"""
+        output = "Agendamento não encontrado"
+        try:
+            db = Connection('db.db')
+            cursor = Cursor(db)
+
+            cursor.execute("""SELECT 
+            id_cliente, barbeiro_id, servico, data_hora_inicio, data_hora_fim, status 
+            FROM agendamentos WHERE id_cliente = (?)""",(id_cliente,))
+            dados = cursor.fetchall()
+            ultimo = dados[-1]
+            barbeiro_id, cliente_id, servico, data_inicio, data_final, status = ultimo
+            compromisso = f"""
+Id do Barbeiro: {barbeiro_id}
+Id do Cliente: {cliente_id}
+Serviço: {servico}
+Data: {data_inicio}
+Fim: {data_final}
+Status: {status}"""
+            output = compromisso
+
+        except Exception as e:
+            return f"ERRO: {e}"
+        finally:
+            db.close()
+            return output
+
 
     @mcp.tool()
     @log_tool
