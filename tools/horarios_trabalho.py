@@ -1,4 +1,3 @@
-from sqlite3 import Cursor, Connection
 from loggs.decorators import log_tool
 from database import supabase
 

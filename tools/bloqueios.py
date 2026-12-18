@@ -1,88 +1,62 @@
-from sqlite3 import Connection, Cursor
+from database import supabase
 from loggs.decorators import log_tool
+
 def bloqueios_functions(mcp):
     @mcp.tool()
     @log_tool
-    def buscar_bloqueio_pelo_id(id: int) -> str:
+    def buscar_bloqueio_pelo_id(id: int) -> dict:
         """Buscar um bloqueio pelo seu id"""
-        output = "Bloqueio não encontrado"
         try:
-            db = Connection('db.db')
-            cursor = Cursor(db)
-
-            cursor.execute(f"SELECT nome, barbeiro_id, data_hora_inicio, data_hora_fim FROM bloqueios WHERE id = {id}")
-            data = cursor.fetchall()
-            for nome, barbeiro_id, data_hora_inicio, data_hora_fim in data:
-                output = f'Nome: {nome} Barbeiro ID: {barbeiro_id} {data_hora_inicio}-> {data_hora_fim}'
+            data = supabase.table('bloqueios').select('nome', 'barbeiro_id', 'data_hora_inicio', 'data_hora_fim').eq('id', id).execute().data
         except Exception as e:
                     return f"ERRO: {e}"
         finally:
-            db.close()
-            return output
+            return data
         
     @mcp.tool()
     @log_tool
-    def buscar_bloqueio_pelo_nome(nome: str) -> str:
+    def buscar_bloqueio_pelo_nome(nome: str) -> dict:
         """Busca um bloqueio pelo seu nome"""
         try:
-            db = Connection('db.db')
-            cursor = Cursor(db)
-
-            output = "Bloqueio não encontrado"
-            cursor.execute(f"SELECT nome, barbeiro_id, data_hora_inicio, data_hora_fim FROM bloqueios WHERE nome LIKE '%{nome.title()}%'")
-            data = cursor.fetchall()
-            for nome, barbeiro_id, data_hora_inicio, data_hora_fim in data:
-                    output = f'Nome: {nome} Barbeiro ID: {barbeiro_id} {data_hora_inicio}-> {data_hora_fim}'
+            data = supabase.table('bloqueios').select('nome', 'barbeiro_id', 'data_hora_inicio', 'data_hora_fim').eq('nome', nome.title()).execute().data
         except Exception as e:
                     return f"ERRO: {e}"
         finally:
-            db.close()
-            return output
+            return data
 
     @mcp.tool()
     @log_tool
     def buscar_bloqueio_pelo_barbeiro_id(barbeiro_id: int) -> dict:
         """Essa ferramenta busca por um bloqueio através do id do barbeiro"""
-        output = {}
         try:
-                db = Connection('db.db')
-                cursor = Cursor(db)
-        
-                cursor.execute(f"SELECT nome, barbeiro_id, data_hora_inicio, data_hora_fim FROM bloqueios WHERE barbeiro_id = {barbeiro_id}")
-                data = cursor.fetchall()
-                cont=1
-                for nome, barber_id, data_hora_inicio, data_hora_fim in data:
-                    output[cont] = f'Nome: {nome} Barbeiro ID: {barber_id} {data_hora_inicio}-> {data_hora_fim}'
-                    cont+=1
-
+            data = supabase.table('bloqueios').select('nome', 'barbeiro_id', 'data_hora_inicio', 'data_hora_fim').eq('barbeiro_id', barbeiro_id).execute().data
         except Exception as e:
-            return f"ERRO: {e}"
+                    return f"ERRO: {e}"
         finally:
-            db.close()
-        
-        return output
+            return data
+
+    @mcp.tool()
+    @log_tool
+    def buscar_bloqueio_pelo_data_hora_inicio(data_hora_inicio: str) -> dict:
+        """Essa ferramenta busca por um bloqueio através da data e hora de início"""
+        try:
+            data = supabase.table('bloqueios').select('nome', 'barbeiro_id', 'data_hora_inicio', 'data_hora_fim').eq('data_hora_inicio', data_hora_inicio).execute().data
+        except Exception as e:
+                    return f"ERRO: {e}"
+        finally:
+            return data
 
     @mcp.tool()
     @log_tool
     def listar_bloqueios()-> dict:
         """Listar todos os bloqueios cadastrados"""
-        output = {}
         try:
-            db = Connection('db.db')
-            cursor = Cursor(db)
-
-            cursor.execute(f"SELECT id, nome, barbeiro_id, data_hora_inicio, data_hora_fim FROM bloqueios")
-            data = cursor.fetchall()
-            for id, nome, barbeiro_id, data_hora_inicio, data_hora_fim in data:
-                output[id] = f'Nome: {nome} Barbeiro ID: {barbeiro_id} {data_hora_inicio}-> {data_hora_fim}'
-
+            data = supabase.table('bloqueios').select('nome', 'barbeiro_id', 'data_hora_inicio', 'data_hora_fim').execute().data
         except Exception as e:
-            return f"ERRO: {e}"
-
+                    return f"ERRO: {e}"
         finally:
-            db.close()
+            return data
 
-        return output
 
 
     @mcp.tool()
@@ -92,17 +66,11 @@ def bloqueios_functions(mcp):
         Cadastrar um novo bloqueio
         """
         try:
-            db = Connection('db.db')
-            cursor = Cursor(db)
-            cursor.execute(f"""INSERT INTO bloqueios (nome, barbeiro_id, data_hora_inicio, data_hora_fim) VALUES (?, ?, ?, ?)""",(nome.title(), barbeiro_id, data_hora_inicio, data_hora_fim))
-
-            db.commit()
-            return "Bloqueio adicionado com sucesso"
+            data = supabase.table('bloqueios').insert({'nome': nome.title(), 'barbeiro_id': barbeiro_id, 'data_hora_inicio': data_hora_inicio, 'data_hora_fim': data_hora_fim}).execute().data
         except Exception as e:
-            return f"ERRO: {e}"
-
-        finally:
-            db.close()
+                    return f"ERRO: {e}"
+    
+          
 
     @mcp.tool()
     @log_tool
@@ -111,16 +79,11 @@ def bloqueios_functions(mcp):
         """Remove bloqueio pelo seu id"""
         output = "Não foi possível remover o bloqueio!"
         try:
-            db = Connection('db.db')
-            cursor = Cursor(db)
-
-            cursor.execute("DELETE FROM bloqueios WHERE id = (?)",(id,))
+            data = supabase.table('bloqueios').delete().eq('id', id).execute().data
             output = "Bloqueio removido com sucesso!"
-            db.commit()
         except Exception as e:
             return f"ERRO: {e}"
         finally:
-            db.close()
             return output
 
     @mcp.tool()
@@ -129,18 +92,11 @@ def bloqueios_functions(mcp):
         """Altera o nome do bloqueio pelo id"""
         output = "Não foi possível alterar o nome do bloqueio"
         try:
-            db = Connection('db.db')
-            cursor = Cursor(db)
-
-            cursor.execute("""UPDATE bloqueios SET nome = (?) WHERE id = (?)""",(nome, id))
+            data = supabase.table('bloqueios').update({'nome': nome.title()}).eq('id', id).execute().data
             output = "Nome do bloqueio alterado!"
-            db.commit()
-
         except Exception as e:
             return f"ERRO: {e}"
-        
-        finally:
-            db.close()
+        finally:                    
             return output
 
     @mcp.tool()
@@ -149,18 +105,11 @@ def bloqueios_functions(mcp):
         """Altera o horário do bloqueio pelo id"""
         output = "Não foi possível alterar o bloqueio do barbeiro"
         try:
-            db = Connection('db.db')
-            cursor = Cursor(db)
-
-            cursor.execute("""UPDATE bloqueios SET data_hora_inicio = ?, data_hora_fim 
-            WHERE id = ?""",(data_hora_inicio, data_hora_fim, id))
+            data = supabase.table('bloqueios').update({'data_hora_inicio': data_hora_inicio, 'data_hora_fim': data_hora_fim}).eq('id', id).execute().data
             output = "Bloqueio do barbeiro alterado!"
-            db.commit()
-
         except Exception as e:
             return f"ERRO: {e}"
         finally:
-            db.close()
             return output
 
    
