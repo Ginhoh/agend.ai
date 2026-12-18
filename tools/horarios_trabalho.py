@@ -13,17 +13,12 @@ def horarios_trabalho_function(mcp):
         """Cria um novo horário de trabalho"""
         output = "Não foi possível criar o horário de trabalho, tente novamente!"
         try:
-            db = Connection('db.db')
-            cursor = Cursor(db)
-
-            cursor.execute("""INSERT INTO horarios_trabalho (barbeiro_id, dia_semana, hora_inicio, hora_fim)
-            VALUES (?, ?, ?, ?)""",(barbeiro_id, dia_semana.lower(), hora_inicio, hora_fim,))
+            supabase.table('horarios_trabalho').insert({'barbeiro_id':barbeiro_id, 'dia_semana': dia_semana.title(), 'hora_inicio': hora_inicio, 'hora_fim': hora_fim}).execute()
             output = "Horário adicionado!"
-            db.commit()
+          
         except Exception as e:
             return f"ERRO: {e}"
         finally:
-            db.close()
             return output
 
     @mcp.tool()
@@ -32,17 +27,11 @@ def horarios_trabalho_function(mcp):
         """Remove horário de trabalho pelo id do horário"""
         output = 'Não foi possível remover.'
         try:
-            db = Connection('db.db')
-            cursor = Cursor(db)
-
-            cursor.execute("""DELETE FROM horarios_trabalho WHERE id = (?)""",(id,))
-
-            db.commit()
+            supabase.table('horarios_trabalho').delete().eq('id', id).execute()
             output = "Horário de Trabalho removido com sucesso!"
         except Exception as e:
             return f"ERRO: {e}"
         finally:
-            db.close()
             return output
 
     @mcp.tool()
@@ -50,21 +39,24 @@ def horarios_trabalho_function(mcp):
     def listar_horarios_trabalho()->dict:
         """Exibe todos horários de trabalho"""
         try:
-            db = Connection('db.db')
-            cursor = Cursor(db)
+            data = supabase.table('horarios_trabalho').select('id', 'barbeiro_id', 'dia_semana', 'hora_inicio', 'hora_fim').execute().data
 
-            cursor.execute("""SELECT *
-            FROM horarios_trabalho""")
-            dados = cursor.fetchall()
-            output = {}
-            for id, barbeiro_id, dia_semana, hora_inicio, hora_fim in dados:
-                output[id] = f"Código barbeiro: {barbeiro_id} | {dia_semana} | {hora_inicio} -> {hora_fim}"
-            
         except Exception as e:
             return f"ERRO: {e}"
         finally:
-            db.close()
-            return output
+            return data
+
+    @mcp.tool()
+    @log_tool
+    def listar_horarios_trabalho_pelo_barbeiro_id(barbeiro_id: int)->dict:
+        """Exibe todos horários de trabalho"""
+        try:
+            data = supabase.table('horarios_trabalho').select('id', 'barbeiro_id', 'dia_semana', 'hora_inicio', 'hora_fim').eq('barbeiro_id', barbeiro_id).execute().data
+
+        except Exception as e:
+            return f"ERRO: {e}"
+        finally:
+            return data
 
 
     @mcp.tool()
@@ -73,16 +65,13 @@ def horarios_trabalho_function(mcp):
         """Altera hora de início do barbeiro pelo id do horário"""
         output = "Não foi possível alterar o horário inicial"
         try:
-            db = Connection('db.db')
-            cursor = Cursor(db)
-
-            cursor.execute("""UPDATE horarios_trabalho SET hora_inicio = (?) WHERE id = (?)""",(hora_inicio, id))
+            supabase.table('horarios_trabalho').update({'hora_inicio': hora_inicio}).eq('id', id).execute()
             output = "Horário de início alterado!"
-            db.commit()
+
         except Exception as e:
             return f"ERRO: {e}"
         finally:
-            db.close()
+
             return output
 
     @mcp.tool()
@@ -91,17 +80,11 @@ def horarios_trabalho_function(mcp):
             """Altera hora de término do barbeiro pelo id do horário"""
             output = "Não foi possível alterar o horário final"
             try:
-                db = Connection('db.db')
-                cursor = Cursor(db)
-    
-                cursor.execute("""UPDATE horarios_trabalho SET hora_fim = (?) WHERE id = (?)""",(hora_final, id))
+                supabase.table('horarios_trabalho').update({'hora_fim' : hora_final}).eq('id', id).execute()
                 output = "Horário de término alterado!"
-                db.commit()
-                
             except Exception as e:
                 return f"ERRO: {e}"
             finally:
-                db.close()
                 return output
 
    
