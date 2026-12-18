@@ -16,3 +16,25 @@ Fim: 26/12/2026 10:30
 Status: Confirmado
 14/12/2026 : 21:25:31 | INFO | CHAMADA | listar_agendamentos_dia | args=() kwargs={'data': '15/12/2026'}
 14/12/2026 : 21:25:31 | INFO | OK        | listar_agendamentos_dia | 4 ms | retorno={}
+16/12/2026 : 22:22:13 | INFO | CHAMADA | adicionar_cliente | args=() kwargs={'nome': 'Igor Jerônimo', 'email': 'igorjeronimo2007@gmail.com', 'telefone': '74981233247', 'data_nascimento': '24/05/2007'}
+16/12/2026 : 22:22:15 | INFO | OK        | adicionar_cliente | 2273 ms | retorno=Dado inserido com sucesso!
+17/12/2026 : 20:47:12 | INFO | CHAMADA | adicionar_cliente | args=() kwargs={'nome': 'Igor Jerônimo', 'email': 'igorjeronimo2007@gmail.com', 'telefone': '74981233247', 'data_nascimento': '2007-05-24'}
+17/12/2026 : 20:47:15 | INFO | OK        | adicionar_cliente | 2304 ms | retorno=Dado inserido com sucesso!
+17/12/2026 : 21:13:02 | INFO | CHAMADA | buscar_cliente_pelo_id | args=() kwargs={'id': 2}
+17/12/2026 : 21:13:04 | INFO | OK        | buscar_cliente_pelo_id | 2027 ms | retorno=Cliente não encontrado
+17/12/2026 : 21:14:58 | INFO | CHAMADA | buscar_cliente_pelo_id | args=() kwargs={'id': 2}
+17/12/2026 : 21:14:59 | INFO | OK        | buscar_cliente_pelo_id | 1430 ms | retorno=[{'id': 2, 'nome': 'Igor Jerônimo', 'email': 'igorjeronimo2007@gmail.com', 'telefone': '74981233247', 'data_nascimento': '2007-05-24', 'ativo': True}]
+17/12/2026 : 21:16:37 | INFO | CHAMADA | buscar_cliente_pelo_id | args=() kwargs={'id': 2}
+17/12/2026 : 21:16:38 | INFO | OK        | buscar_cliente_pelo_id | 1425 ms | retorno=[{'nome': 'Igor Jerônimo', 'email': 'igorjeronimo2007@gmail.com', 'telefone': '74981233247', 'ativo': True}]
+17/12/2026 : 21:18:34 | INFO | CHAMADA | buscar_cliente_pelo_id | args=() kwargs={'id': 2}
+17/12/2026 : 21:18:36 | INFO | OK        | buscar_cliente_pelo_id | 1745 ms | retorno=data=[{'nome': 'Igor Jerônimo', 'email': 'igorjeronimo2007@gmail.com', 'telefone': '74981233247', 'ativo': True}] count=None
+17/12/2026 : 21:19:59 | INFO | CHAMADA | buscar_cliente_pelo_id | args=() kwargs={'id': 2}
+17/12/2026 : 21:20:00 | INFO | OK        | buscar_cliente_pelo_id | 1292 ms | retorno=data=[{'nome': 'Igor Jerônimo', 'email': 'igorjeronimo2007@gmail.com', 'telefone': '74981233247', 'ativo': True}] count=None
+17/12/2026 : 21:21:13 | INFO | CHAMADA | buscar_cliente_pelo_id | args=() kwargs={'id': 2}
+17/12/2026 : 21:21:14 | INFO | OK        | buscar_cliente_pelo_id | 1416 ms | retorno=nome (email), telefone [ativo]
+17/12/2026 : 21:25:27 | INFO | CHAMADA | buscar_cliente_pelo_id | args=() kwargs={'id': 2}
+17/12/2026 : 21:25:29 | INFO | OK        | buscar_cliente_pelo_id | 1961 ms | retorno=[{'nome': 'Igor Jerônimo', 'email': 'igorjeronimo2007@gmail.com', 'telefone': '74981233247', 'ativo': True}]
+17/12/2026 : 21:59:58 | INFO | CHAMADA | listar_clientes | args=() kwargs={}
+17/12/2026 : 22:00:00 | INFO | OK        | listar_clientes | 2040 ms | retorno=[{'id': 2, 'nome': 'Igor Jerônimo', 'email': 'igorjeronimo2007@gmail.com', 'telefone': '74981233247', 'data_nascimento': '2007-05-24', 'ativo': True}]
+17/12/2026 : 22:01:13 | INFO | CHAMADA | listar_clientes | args=() kwargs={}
+17/12/2026 : 22:01:15 | INFO | OK        | listar_clientes | 1370 ms | retorno={'id': ['nome', 'email', 'telefone', 'ativo']}

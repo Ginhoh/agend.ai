@@ -1,85 +1,52 @@
 from sqlite3 import Connection, Cursor
 from loggs.decorators import log_tool
+from database import supabase
 
 def clientes_functions(mcp):
     @mcp.tool()
     @log_tool
-    def buscar_cliente_pelo_id(id: int) -> str:
+    def buscar_cliente_pelo_id(id: int):
         """Buscar um cliente pelo seu id"""
-        output = "Cliente não encontrado"
         try:
-            db = Connection('db.db')
-            cursor = Cursor(db)
-
-            cursor.execute(f"SELECT nome, email, telefone, ativo FROM clientes WHERE id = {id}")
-            data = cursor.fetchall()
-            for nome, email, telefone, ativo in data:
-                output = f'{nome} ({email}), {telefone} [{ativo}]'
+            data = supabase.table('clientes').select('nome', 'email', 'telefone', 'ativo').eq('id', id).execute().data
         except Exception as e:
                     return f"ERRO: {e}"
         finally:
-            db.close()
-            return output
+            return data
         
     @mcp.tool()
     @log_tool
-    def buscar_cliente_pelo_nome(nome: str) -> str:
+    def buscar_cliente_pelo_nome(nome: str) -> dict:
         """Busca um cliente pelo seu nome"""
         try:
-            db = Connection('db.db')
-            cursor = Cursor(db)
-
-            output = "Nome não encontrado"
-            cursor.execute(f"SELECT id, nome, email, telefone, data_nascimento, ativo FROM clientes WHERE nome LIKE '%{nome.title()}%'")
-            data = cursor.fetchall()
-            for id, nome_c, email, telefone, data_nascimento, ativo in data:
-                output = f'{id}. {nome_c} | {email} | tel: {telefone} | data de nascimento: {data_nascimento} | Ativo: {bool(ativo)}'
+            data = supabase.table('clientes').select('nome', 'email', 'telefone', 'ativo').eq('nome', nome.title()).execute().data
         except Exception as e:
                     return f"ERRO: {e}"
         finally:
-            db.close()
-            return output
+            return data
 
     @mcp.tool()
     @log_tool
-    def buscar_cliente_pelo_email(email: str) -> str:
+    def buscar_cliente_pelo_email(email: str) -> dict:
         """Essa ferramenta busca por um cadastro através de um email"""
         try:
-                db = Connection('db.db')
-                cursor = Cursor(db)
-        
-                cursor.execute(f"SELECT email, telefone, nome FROM clientes WHERE email = '{email.lower()}'")
-                data = cursor.fetchall()
-                output = "Nome não encontrado"
-                for email, telefone, nome in data:
-                    output = f'{nome} ({email}), {telefone}'
+            data = supabase.table('clientes').select('nome', 'email', 'telefone', 'ativo').eq('email', email.lower()).execute().data
         except Exception as e:
-            return f"ERRO: {e}"
+                    return f"ERRO: {e}"
         finally:
-            db.close()
-            return output
+            return data
 
     @mcp.tool()
     @log_tool
     def listar_clientes()-> dict:
         """Listar todos os clientes cadastrados"""
         try:
-            db = Connection('db.db')
-            cursor = Cursor(db)
-
-            cursor.execute("SELECT id, nome, email, telefone, data_nascimento, ativo FROM clientes")
-            dados = cursor.fetchall()
-            output = {}
-            for id, nome, email, telefone, data_nascimento, ativo in dados:
-                output[id] = [nome, email, telefone, data_nascimento, ativo]
-
+            data = supabase.table('clientes').select('id', 'nome', 'email', 'telefone', 'ativo').execute().data
         except Exception as e:
             return f"ERRO: {e}"
 
         finally:
-            db.close()
-
-        return output
+            return data
 
 
     @mcp.tool()
@@ -89,37 +56,26 @@ def clientes_functions(mcp):
         Cadastrar um novo cliete
         """
         try:
-            db = Connection('db.db')
-            cursor = Cursor(db)
-            cursor.execute(f"""INSERT INTO clientes (nome, email, telefone, data_nascimento) VALUES (?, ?, ?, ?)""",(nome.title(), email.lower(), telefone, data_nascimento))
-
-            db.commit()
+            supabase.table('clientes').insert({'nome':nome.title(), 'email':email.lower(), 'telefone':telefone, 'data_nascimento':data_nascimento}).execute()
 
         except Exception as e:
             return f"ERRO: {e}"
 
         finally:
-            db.close()
-
-        return "Dado inserido com sucesso!"
+  
+            return "Dado inserido com sucesso!"
 
     @mcp.tool()
     @log_tool
     def remover_cliente_pelo_id(id:int)->str:
-
         """Remove cliente pelo id"""
         output = "Não foi possível remover o cliente!"
         try:
-            db = Connection('db.db')
-            cursor = Cursor(db)
-
-            cursor.execute("DELETE FROM clientes WHERE id = (?)",(id,))
+            supabase.table('clientes').delete().eq('id', id).execute()
             output = "Cliente removido com sucesso!"
-            db.commit()
         except Exception as e:
             return f"ERRO: {e}"
         finally:
-            db.close()
             return output
 
     @mcp.tool()
@@ -128,18 +84,11 @@ def clientes_functions(mcp):
         """Altera o nome do cliente pelo id"""
         output = "Não foi possível alterar o nome do cliente"
         try:
-            db = Connection('db.db')
-            cursor = Cursor(db)
-
-            cursor.execute("""UPDATE clientes SET nome = (?) WHERE id = (?)""",(nome, id))
+            supabase.table('clientes').update({'nome': nome.title()}).eq('id', id).execute()
             output = "Nome do cliente alterado!"
-            db.commit()
-
         except Exception as e:
             return f"ERRO: {e}"
-        
         finally:
-            db.close()
             return output
 
     @mcp.tool()
@@ -148,17 +97,11 @@ def clientes_functions(mcp):
         """Altera o email do cliente pelo id"""
         output = "Não foi possível alterar o email do cliente"
         try:
-            db = Connection('db.db')
-            cursor = Cursor(db)
-
-            cursor.execute("""UPDATE clientes SET email = (?) WHERE id = (?)""",(email, id))
-            output = "email do cliente alterado!"
-            db.commit()
-
+            supabase.table('clientes').update({'email': email.lower()}).eq('id', id).execute()
+            output = "Email do cliente alterado!" 
         except Exception as e:
             return f"ERRO: {e}"
         finally:
-            db.close()
             return output
 
     @mcp.tool()
@@ -167,16 +110,11 @@ def clientes_functions(mcp):
         """Altera o phone do cliente pelo id"""
         output = "Não foi possível alterar o telefone do cliente"
         try:
-            db = Connection('db.db')
-            cursor = Cursor(db)
-
-            cursor.execute("""UPDATE clientes SET telefone = (?) WHERE id = (?)""",(telefone))
+            supabase.table('clientes').update({'telefone': telefone}).eq('id', id).execute()
             output = "Telefone do cliente alterado!"
-            db.commit()
         except Exception as e:
             return f"ERRO: {e}"
         finally:
-            db.close()
             return output
 
     @mcp.tool()
@@ -186,16 +124,12 @@ def clientes_functions(mcp):
         
         output = "Não foi possível alterar a data de nascimento do cliente"
         try:
-            db = Connection('db.db')
-            cursor = Cursor(db)
-
-            cursor.execute("""UPDATE clientes SET data_nascimento = (?) WHERE id = (?)""",(data, id))
+            supabase.table('clientes').update({'data_nascimento': data}).eq('id', id).execute()
             output = "Data de nascimento do cliente alterado!"
-            db.commit()
+
         except Exception as e:
             return f"ERRO: {e}"
         finally:
-            db.close()
             return output
 
     @mcp.tool()
@@ -205,14 +139,9 @@ def clientes_functions(mcp):
         
         output = "Não foi possível inativar esse cliente"
         try:
-            db = Connection('db.db')
-            cursor = Cursor(db)
-
-            cursor.execute("""UPDATE clientes SET ativo = false WHERE id = (?)""",(id,))
+            supabase.table('clientes').update({'ativo': False}).eq('id', id).execute()
             output = "Cliente Inativado!"
-            db.commit()
         except Exception as e:
             return f"ERRO: {e}"
         finally:
-            db.close()
             return output
