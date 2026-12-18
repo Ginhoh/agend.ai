@@ -11,33 +11,33 @@ def clientes_functions(mcp):
         except Exception as e:
                     return f"ERRO: {e}"
         finally:
-            return data
+            return data if data else "Nenhum cliente encontrado!"
         
     @mcp.tool()
     @log_tool
-    def buscar_cliente_pelo_nome(nome: str) -> dict:
+    def buscar_cliente_pelo_nome(nome: str):
         """Busca um cliente pelo seu nome"""
         try:
             data = supabase.table('clientes').select('nome', 'email', 'telefone', 'ativo').eq('nome', nome.title()).execute().data
         except Exception as e:
                     return f"ERRO: {e}"
         finally:
-            return data
+            return data if data else "Nenhum cliente encontrado!"
 
     @mcp.tool()
     @log_tool
-    def buscar_cliente_pelo_email(email: str) -> dict:
+    def buscar_cliente_pelo_email(email: str):
         """Essa ferramenta busca por um cadastro através de um email"""
         try:
             data = supabase.table('clientes').select('nome', 'email', 'telefone', 'ativo').eq('email', email.lower()).execute().data
         except Exception as e:
                     return f"ERRO: {e}"
         finally:
-            return data
+            return data if data else "Nenhum cliente encontrado!"
 
     @mcp.tool()
     @log_tool
-    def listar_clientes()-> dict:
+    def listar_clientes():
         """Listar todos os clientes cadastrados"""
         try:
             data = supabase.table('clientes').select('id', 'nome', 'email', 'telefone', 'ativo').execute().data
@@ -45,7 +45,7 @@ def clientes_functions(mcp):
             return f"ERRO: {e}"
 
         finally:
-            return data
+            return data if data else "Nenhum cliente encontrado!"
 
 
     @mcp.tool()

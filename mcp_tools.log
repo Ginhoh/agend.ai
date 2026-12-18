@@ -38,3 +38,49 @@ Status: Confirmado
 17/12/2026 : 22:00:00 | INFO | OK        | listar_clientes | 2040 ms | retorno=[{'id': 2, 'nome': 'Igor Jerônimo', 'email': 'igorjeronimo2007@gmail.com', 'telefone': '74981233247', 'data_nascimento': '2007-05-24', 'ativo': True}]
 17/12/2026 : 22:01:13 | INFO | CHAMADA | listar_clientes | args=() kwargs={}
 17/12/2026 : 22:01:15 | INFO | OK        | listar_clientes | 1370 ms | retorno={'id': ['nome', 'email', 'telefone', 'ativo']}
+18/12/2026 : 09:35:07 | INFO | CHAMADA | adicionar_barbeiro | args=() kwargs={'nome': 'Adonias Silva'}
+18/12/2026 : 09:35:10 | INFO | OK        | adicionar_barbeiro | 2411 ms | retorno=Barbeiro inserido com sucesso!
+18/12/2026 : 09:35:35 | INFO | CHAMADA | listar_barbeiros | args=() kwargs={}
+18/12/2026 : 09:35:35 | INFO | OK        | listar_barbeiros | 694 ms | retorno=[{'id': 1, 'nome': 'Adonias Silva', 'ativo': True}]
+18/12/2026 : 09:35:56 | INFO | CHAMADA | listar_horarios_trabalho_pelo_barbeiro_id | args=() kwargs={'barbeiro_id': 1}
+18/12/2026 : 09:35:57 | ERROR | ERRO  | listar_horarios_trabalho_pelo_barbeiro_id
+Traceback (most recent call last):
+  File "C:\Users\igorj\OneDrive\Documentos\VsCode\ConsultaDB\loggs\decorators.py", line 11, in wrapper
+    resultado = func(*args, **kwargs)
+  File "C:\Users\igorj\OneDrive\Documentos\VsCode\ConsultaDB\tools\horarios_trabalho.py", line 58, in listar_horarios_trabalho_pelo_barbeiro_id
+    return data
+           ^^^^
+UnboundLocalError: cannot access local variable 'data' where it is not associated with a value
+18/12/2026 : 09:39:33 | INFO | CHAMADA | listar_barbeiros | args=() kwargs={}
+18/12/2026 : 09:39:34 | INFO | OK        | listar_barbeiros | 1549 ms | retorno=[{'id': 1, 'nome': 'Adonias Silva', 'ativo': True}]
+18/12/2026 : 09:39:41 | INFO | CHAMADA | listar_horarios_trabalho_pelo_barbeiro_id | args=() kwargs={'barbeiro_id': 1}
+18/12/2026 : 09:39:41 | ERROR | ERRO  | listar_horarios_trabalho_pelo_barbeiro_id
+Traceback (most recent call last):
+  File "C:\Users\igorj\OneDrive\Documentos\VsCode\ConsultaDB\loggs\decorators.py", line 11, in wrapper
+    resultado = func(*args, **kwargs)
+  File "C:\Users\igorj\OneDrive\Documentos\VsCode\ConsultaDB\tools\horarios_trabalho.py", line 58, in listar_horarios_trabalho_pelo_barbeiro_id
+    return data if data else "Nenhum horário de trabalho encontrado!"
+                   ^^^^
+UnboundLocalError: cannot access local variable 'data' where it is not associated with a value
+18/12/2026 : 09:42:20 | INFO | CHAMADA | buscar_barbeiro_pelo_id | args=() kwargs={'id': 1}
+18/12/2026 : 09:42:22 | INFO | OK        | buscar_barbeiro_pelo_id | 1997 ms | retorno=[{'id': 1, 'nome': 'Adonias Silva', 'ativo': True}]
+18/12/2026 : 09:42:32 | INFO | CHAMADA | listar_horarios_trabalho_pelo_barbeiro_id | args=() kwargs={'barbeiro_id': 1}
+18/12/2026 : 09:42:33 | ERROR | ERRO  | listar_horarios_trabalho_pelo_barbeiro_id
+Traceback (most recent call last):
+  File "C:\Users\igorj\OneDrive\Documentos\VsCode\ConsultaDB\loggs\decorators.py", line 11, in wrapper
+    resultado = func(*args, **kwargs)
+  File "C:\Users\igorj\OneDrive\Documentos\VsCode\ConsultaDB\tools\horarios_trabalho.py", line 58, in listar_horarios_trabalho_pelo_barbeiro_id
+    return data if data else "Nenhum horário de trabalho encontrado!"
+                   ^^^^
+UnboundLocalError: cannot access local variable 'data' where it is not associated with a value
+18/12/2026 : 09:45:28 | INFO | CHAMADA | listar_horarios_trabalho_pelo_barbeiro_id | args=() kwargs={'barbeiro_id': 1}
+18/12/2026 : 09:45:30 | ERROR | ERRO  | listar_horarios_trabalho_pelo_barbeiro_id
+Traceback (most recent call last):
+  File "C:\Users\igorj\OneDrive\Documentos\VsCode\ConsultaDB\loggs\decorators.py", line 11, in wrapper
+    resultado = func(*args, **kwargs)
+  File "C:\Users\igorj\OneDrive\Documentos\VsCode\ConsultaDB\tools\horarios_trabalho.py", line 59, in listar_horarios_trabalho_pelo_barbeiro_id
+    return data if data else "Nenhum horário de trabalho encontrado!"
+                   ^^^^
+UnboundLocalError: cannot access local variable 'data' where it is not associated with a value
+18/12/2026 : 09:49:13 | INFO | CHAMADA | listar_horarios_trabalho_pelo_barbeiro_id | args=() kwargs={'barbeiro_id': 1}
+18/12/2026 : 09:49:15 | INFO | OK        | listar_horarios_trabalho_pelo_barbeiro_id | 1779 ms | retorno=Nenhum horário de trabalho encontrado!

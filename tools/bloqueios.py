@@ -4,58 +4,58 @@ from loggs.decorators import log_tool
 def bloqueios_functions(mcp):
     @mcp.tool()
     @log_tool
-    def buscar_bloqueio_pelo_id(id: int) -> dict:
+    def buscar_bloqueio_pelo_id(id: int):
         """Buscar um bloqueio pelo seu id"""
         try:
             data = supabase.table('bloqueios').select('nome', 'barbeiro_id', 'data_hora_inicio', 'data_hora_fim').eq('id', id).execute().data
         except Exception as e:
                     return f"ERRO: {e}"
         finally:
-            return data
+            return data if data else "Nenhum bloqueio encontrado!"
         
     @mcp.tool()
     @log_tool
-    def buscar_bloqueio_pelo_nome(nome: str) -> dict:
+    def buscar_bloqueio_pelo_nome(nome: str):
         """Busca um bloqueio pelo seu nome"""
         try:
             data = supabase.table('bloqueios').select('nome', 'barbeiro_id', 'data_hora_inicio', 'data_hora_fim').eq('nome', nome.title()).execute().data
         except Exception as e:
                     return f"ERRO: {e}"
         finally:
-            return data
+            return data if data else "Nenhum bloqueio encontrado!"
 
     @mcp.tool()
     @log_tool
-    def buscar_bloqueio_pelo_barbeiro_id(barbeiro_id: int) -> dict:
+    def buscar_bloqueio_pelo_barbeiro_id(barbeiro_id: int):
         """Essa ferramenta busca por um bloqueio através do id do barbeiro"""
         try:
             data = supabase.table('bloqueios').select('nome', 'barbeiro_id', 'data_hora_inicio', 'data_hora_fim').eq('barbeiro_id', barbeiro_id).execute().data
         except Exception as e:
                     return f"ERRO: {e}"
         finally:
-            return data
+            return data if data else "Nenhum bloqueio encontrado!"
 
     @mcp.tool()
     @log_tool
-    def buscar_bloqueio_pelo_data_hora_inicio(data_hora_inicio: str) -> dict:
+    def buscar_bloqueio_pelo_data_hora_inicio(data_hora_inicio: str):
         """Essa ferramenta busca por um bloqueio através da data e hora de início"""
         try:
             data = supabase.table('bloqueios').select('nome', 'barbeiro_id', 'data_hora_inicio', 'data_hora_fim').eq('data_hora_inicio', data_hora_inicio).execute().data
         except Exception as e:
                     return f"ERRO: {e}"
         finally:
-            return data
+            return data if data else "Nenhum bloqueio encontrado!"
 
     @mcp.tool()
     @log_tool
-    def listar_bloqueios()-> dict:
+    def listar_bloqueios():
         """Listar todos os bloqueios cadastrados"""
         try:
             data = supabase.table('bloqueios').select('nome', 'barbeiro_id', 'data_hora_inicio', 'data_hora_fim').execute().data
         except Exception as e:
                     return f"ERRO: {e}"
         finally:
-            return data
+            return data if data else "Nenhum bloqueio encontrado!"
 
 
 

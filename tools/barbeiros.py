@@ -4,7 +4,7 @@ def barbeiros_function(mcp):
     
     @mcp.tool()
     @log_tool
-    def listar_barbeiros()-> dict:
+    def listar_barbeiros():
         """Essa função retorna todos os dados da parte de barbeiros"""
         try:
             data = supabase.table('barbeiros').select('id', 'nome', 'ativo').execute().data
@@ -12,7 +12,7 @@ def barbeiros_function(mcp):
             return f"ERRO: {e}"
 
         finally:
-            return data
+            return data if data else "Nenhum barbeiro encontrado!"
 
     @mcp.tool()
     @log_tool
@@ -29,25 +29,25 @@ def barbeiros_function(mcp):
 
     @mcp.tool()
     @log_tool
-    def buscar_barbeiro_pelo_id(id: int) -> dict:
+    def buscar_barbeiro_pelo_id(id: int):
         """Pesquisar por um barbeiro pelo seu id"""
         try:
             data = supabase.table('barbeiros').select('id', 'nome', 'ativo').eq('id', id).execute().data
         except Exception as e:
             return f"ERRO: {e}"
         finally:
-            return data
+            return data if data else "Nenhum barbeiro encontrado!"
 
     @mcp.tool()
     @log_tool
-    def buscar_barbeiro_pelo_nome(nome: str) -> dict:
+    def buscar_barbeiro_pelo_nome(nome: str):
         """Essa função busca um barbeiro pelo nome"""
         try:
             data = supabase.table('barbeiros').select('id', 'nome', 'ativo').eq('nome', nome.title()).execute().data
         except Exception as e:
             return f"ERRO: {e}"
         finally:
-            return data
+            return data if data else "Nenhum barbeiro encontrado!"
 
 
     @mcp.tool()

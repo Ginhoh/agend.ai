@@ -16,26 +16,26 @@ def servicos_function(mcp):
 
     @mcp.tool()
     @log_tool
-    def buscar_servico_pelo_nome(nome: str)-> dict:
+    def buscar_servico_pelo_nome(nome: str):
         """Busca o serviço pelo seu nome"""
         try:
             data = supabase.table('servicos').select('nome', 'duracao_minutos', 'preco').eq('nome', nome.title()).execute().data
         except Exception as e:
                     return f"ERRO: {e}"
         finally:
-            return data
+            return data if data else "Nenhum serviço encontrado!"
             
 
     @mcp.tool()
     @log_tool
-    def buscar_servico_pelo_id(id: str)-> dict:
+    def buscar_servico_pelo_id(id: str):
             """Essa função retorna um dado da query"""
             try:
                 data = supabase.table('servicos').select('nome', 'duracao_minutos', 'preco').eq('id', id).execute().data
             except Exception as e:
                         return f"ERRO: {e}"
             finally:
-                return data
+                return data if data else "Nenhum serviço encontrado!"
                        
 
     @mcp.tool()
@@ -64,14 +64,14 @@ def servicos_function(mcp):
 
     @mcp.tool()
     @log_tool
-    def listar_servicos()->dict:
+    def listar_servicos():
         """Essa função retorna todos os serviços cadastrados"""
         try:
             data = supabase.table('servicos').select('id', 'nome', 'duracao_minutos', 'preco').execute().data
         except Exception as e:
             return f"ERRO: {e}"
         finally:
-            return data
+            return data if data else "Nenhum serviço encontrado!"
 
     @mcp.tool()
     @log_tool

@@ -35,7 +35,7 @@ def horarios_trabalho_function(mcp):
 
     @mcp.tool()
     @log_tool
-    def listar_horarios_trabalho()->dict:
+    def listar_horarios_trabalho():
         """Exibe todos horários de trabalho"""
         try:
             data = supabase.table('horarios_trabalho').select('id', 'barbeiro_id', 'dia_semana', 'hora_inicio', 'hora_fim').execute().data
@@ -43,19 +43,20 @@ def horarios_trabalho_function(mcp):
         except Exception as e:
             return f"ERRO: {e}"
         finally:
-            return data
+            return data if data else "Nenhum horário de trabalho encontrado!"
 
     @mcp.tool()
     @log_tool
-    def listar_horarios_trabalho_pelo_barbeiro_id(barbeiro_id: int)->dict:
+    def listar_horarios_trabalho_pelo_barbeiro_id(barbeiro_id: int):
         """Exibe todos horários de trabalho"""
         try:
-            data = supabase.table('horarios_trabalho').select('id', 'barbeiro_id', 'dia_semana', 'hora_inicio', 'hora_fim').eq('barbeiro_id', barbeiro_id).execute().data
+            response = supabase.table('horarios_trabalho').select('id', 'barbeiro_id', 'dia_semana', 'hora_inicio', 'hora_fim').eq('barbeiro_id', barbeiro_id).execute()
+            data = response.data
 
         except Exception as e:
             return f"ERRO: {e}"
         finally:
-            return data
+            return data if data else "Nenhum horário de trabalho encontrado!"
 
 
     @mcp.tool()
