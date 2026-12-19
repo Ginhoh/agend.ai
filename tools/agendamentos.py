@@ -1,4 +1,5 @@
 from sqlite3 import Cursor, Connection
+from database import supabase
 from datetime import date, datetime, timedelta
 
 from loggs.decorators import log_tool
@@ -32,20 +33,18 @@ def agendamentos_function(mcp):
 
         output = "Não foi possível inserir um novo agendamento"
         try:
-            db = Connection('db.db')
-            cursor = Cursor(db)
-
-            cursor.execute("""INSERT INTO agendamentos
-            (id_cliente, barbeiro_id, servico, data_hora_inicio, data_hora_fim, status)
-            VALUES (?, ?, ?, ?, ?, 'Confirmado')""", 
-            (id_cliente, barbeiro_id, servico, data_hora_inicio, data_hora_fim,))
-            db.commit()
+            supabase.table('agendamentos').insert({
+                "id_cliente": id_cliente,
+                "barbeiro_id": barbeiro_id,
+                "servico": servico,
+                "data_hora_inicio": data_hora_inicio,
+                "data_hora_fim": data_hora_fim
+            })
             output = "Agendamento inserido com sucesso!"
 
         except Exception as e:
             return f'ERRO {e}'
         finally:
-            db.close()
             return output
 
     @mcp.tool() 
@@ -55,19 +54,13 @@ def agendamentos_function(mcp):
 
         output = "Não foi possível cancelar o agendamento"
         try:
-            db = Connection('db.db')
-            cursor = Cursor(db)
-
-            cursor.execute("""UPDATE agendamentos
-            SET status = 'Cancelado' WHERE id = (?)""", 
-            (id,))
-            db.commit()
+            supabase.table('agendamentos').delete().eq('id', id).execute()
             output = "Agendamento cancelado com sucesso!"
 
         except Exception as e:
             return f'ERRO {e}'
         finally:
-            db.close()
+
             return output
 
     @mcp.tool() 
@@ -77,19 +70,16 @@ def agendamentos_function(mcp):
 
         output = "Não foi possível alterar data do agendamento"
         try:
-            db = Connection('db.db')
-            cursor = Cursor(db)
-
-            cursor.execute("""UPDATE agendamentos
-            SET data_hora_inicio = (?), data_hora_fim = (?) WHERE id = (?)""", 
-            (data_hora_inicio,data_hora_fim,id,))
-            db.commit()
+            supabase.table('agendamentos').update({
+                "data_hora_inicio": data_hora_inicio,
+                "data_hora_fim": data_hora_fim
+            }).eq('id', id).execute()
             output = "Data do agendamento alterada com sucesso!"
 
         except Exception as e:
             return f'ERRO {e}'
         finally:
-            db.close()
+
             return output
 
     @mcp.tool()
@@ -98,26 +88,12 @@ def agendamentos_function(mcp):
         """Busca os detalhes de um agendamento específico"""
         output = "Não foi possível consultar o agendamento"
         try:
-            db = Connection('db.db')
-            cursor = Cursor(db)
-
-            cursor.execute("""SELECT 
-            id_cliente, barbeiro_id, servico, data_hora_inicio, data_hora_fim, status 
-            FROM agendamentos WHERE id = (?)""",(id,))
-            dados = cursor.fetchall()
-            for cliente_id, barbeiro_id, servico, data_inicio, data_final, status in dados:
-                output = f"""
-Id do Barbeiro: {barbeiro_id}
-Id do Cliente: {cliente_id}
-Serviço: {servico}
-Data: {data_inicio}
-Fim: {data_final}
-Status: {status}"""
+            data =supabase.table('agendamentos').select("id_cliente", "barbeiro_id", "servico", "data_hora_inicio", "data_hora_fim", "status").eq('id', id).execute().data
+                     
         except Exception as e:
             return f"ERRO: {e}"
         finally:
-            db.close()
-            return output
+            return data if data else output
 
     @mcp.tool()
     @log_tool
@@ -125,90 +101,48 @@ Status: {status}"""
         """Lista agendamentos de um cliente (histórico/futuro)"""
         output = {}
         try:
-            db = Connection('db.db')
-            cursor = Cursor(db)
-
-            cursor.execute("""SELECT 
-            id_cliente, barbeiro_id, servico, data_hora_inicio, data_hora_fim, status 
-            FROM agendamentos WHERE id_cliente = (?)""",(id_cliente,))
-            dados = cursor.fetchall()
-            cont = 1
-            for barbeiro_id, cliente_id, servico, data_inicio, data_final, status in dados:
-                compromisso = f"""
-Id do Barbeiro: {barbeiro_id}
-Id do Cliente: {cliente_id}
-Serviço: {servico}
-Data: {data_inicio}
-Fim: {data_final}
-Status: {status}"""
-                output[cont] = compromisso
-                cont +=1
+            data = supabase.table('agendamentos').select("id_cliente", "barbeiro_id", "servico", "data_hora_inicio", "data_hora_fim", "status").eq('id_cliente', id_cliente).execute().data
         except Exception as e:
             return f"ERRO: {e}"
         finally:
-            db.close()
-            return output
+            return data if data else output
 
     @mcp.tool()
     @log_tool
-    def ultimo_agendamento_cliente(id_cliente: int) -> str:
+    def ultimo_agendamento_cliente(id_cliente: int):
         """Lista agendamentos de um cliente (histórico/futuro)"""
         output = "Agendamento não encontrado"
         try:
-            db = Connection('db.db')
-            cursor = Cursor(db)
-
-            cursor.execute("""SELECT 
-            id_cliente, barbeiro_id, servico, data_hora_inicio, data_hora_fim, status 
-            FROM agendamentos WHERE id_cliente = (?)""",(id_cliente,))
-            dados = cursor.fetchall()
-            ultimo = dados[-1]
-            barbeiro_id, cliente_id, servico, data_inicio, data_final, status = ultimo
-            compromisso = f"""
-Id do Barbeiro: {barbeiro_id}
-Id do Cliente: {cliente_id}
-Serviço: {servico}
-Data: {data_inicio}
-Fim: {data_final}
-Status: {status}"""
-            output = compromisso
-
+            data = supabase.table('agendamentos').select("id_cliente", "barbeiro_id", "servico", "data_hora_inicio", "data_hora_fim", "status").eq('id_cliente', id_cliente).execute().data
         except Exception as e:
             return f"ERRO: {e}"
         finally:
-            db.close()
-            return output
+            return data[-1] if data else output
 
 
     @mcp.tool()
     @log_tool
-    def listar_agendamento_barbeiro(barbeiro_id: int) -> dict:
+    def listar_agendamentos_barbeiro(barbeiro_id: int) -> dict:
         """Lista agendamentos de um cliente (histórico/futuro)"""
         output = {}
         try:
-            db = Connection('db.db')
-            cursor = Cursor(db)
-
-            cursor.execute("""SELECT 
-            id_cliente, barbeiro_id, servico, data_hora_inicio, data_hora_fim, status 
-            FROM agendamentos WHERE barbeiro_id = (?)""",(barbeiro_id,))
-            dados = cursor.fetchall()
-            cont = 1
-            for barbeiro_id, cliente_id, servico, data_inicio, data_final, status in dados:
-                compromisso = f"""
-Id do Barbeiro: {barbeiro_id}
-Id do Cliente: {cliente_id}
-Serviço: {servico}
-Data: {data_inicio}
-Fim: {data_final}
-Status: {status}"""
-                output[cont] = compromisso
-                cont +=1
+            data = supabase.table('agendamentos').select("id_cliente", "barbeiro_id", "servico", "data_hora_inicio", "data_hora_fim", "status").eq('barbeiro_id', barbeiro_id).execute().data
         except Exception as e:
             return f"ERRO: {e}"
         finally:
-            db.close()
-            return output
+            return data if data else output
+
+    @mcp.tool()
+    @log_tool
+    def listar_ultimo_agendamento_barbeiro(barbeiro_id: int) -> dict:
+        """Lista o último agendamento de um barbeiro (histórico/futuro)"""
+        output = {}
+        try:
+            data = supabase.table('agendamentos').select("id_cliente", "barbeiro_id", "servico", "data_hora_inicio", "data_hora_fim", "status").eq('barbeiro_id', barbeiro_id).execute().data
+        except Exception as e:
+            return f"ERRO: {e}"
+        finally:
+            return data[-1] if data else output
 
     @mcp.tool()
     @log_tool
@@ -216,40 +150,26 @@ Status: {status}"""
         """Marca o agendamento como concluído depois que o atendimento realmente aconteceu"""
         output = "Não foi possível concluir o agendamento"
         try:
-            db = Connection('db.db')
-            cursor = Cursor(db)
-
-            cursor.execute("""UPDATE agendamentos 
-            SET status = 'Concluido'
-            WHERE id = (?)""",(id,))
-            db.commit()
-            output = "Agendamento concluido!"
-            
+            supabase.table('agendamentos').update({'status': 'Concluido'}).eq('id', id).execute()
+            output = "Agendamento concluído!"
+        
         except Exception as e:
             return f"ERRO: {e}"
         finally:
-            db.close()
             return output
 
     @mcp.tool()
     @log_tool
     def marcar_no_show(id: int) -> str:
         """Marca o agendamento (pelo id) como que o cliente não apareceu"""
-        output = "Não foi possível atuializar o agendamento"
+        output = "Não foi possível atualizar o agendamento"
         try:
-            db = Connection('db.db')
-            cursor = Cursor(db)
-
-            cursor.execute("""UPDATE agendamentos 
-            SET status = 'Faltante'
-            WHERE id = (?)""",(id,))
-            db.commit()
+            supabase.table('agendamentos').update({'status': 'Faltante'}).eq('id', id).execute()
             output = "Agendamento atualizado!"
-            
+        
         except Exception as e:
             return f"ERRO: {e}"
         finally:
-            db.close()
             return output
 
     @mcp.tool()
@@ -263,8 +183,9 @@ Status: {status}"""
             cursor = Cursor(db)
 
             cursor.execute("""SELECT id, nome, duracao_minutos FROM servicos""")
-            dados_servico = cursor.fetchall()
             servicos = {}
+            dados_servico = supabase.table('servicos').select('id', 'nome', 'duracao_minutos').execute().data
+
             for id, nome, duracao_minutos in dados_servico:
                 servicos[id] = (nome,duracao_minutos)
 
@@ -342,26 +263,11 @@ Status: {status}"""
     def listar_agendamentos_dia(data: str):
         """Lista serviços agendados em um determinado dia."""
         try:
-            db = Connection('db.db')
-            cursor = Cursor(db)
-
-
-            cursor.execute("""SELECT * FROM agendamentos 
-            WHERE data_hora_inicio LIKE ?""",(f'{data}%',))
-            dados_agendamentos = cursor.fetchall()
-
-            agendamentos = {}
-
-            for id, id_cliente, barbeiro_id, servico, data_hora_inicio, data_hora_final, status in dados_agendamentos:
-                agendamentos[id] = {'Id do Barbeiro': barbeiro_id,'Id do Cliente': id_cliente,'Serviço': servico,'Data': datetime.strptime(data_hora_inicio, "%d/%m/%Y %H:%M"),'Fim': datetime.strptime(data_hora_final, "%d/%m/%Y %H:%M"),'Status': status}          
-
-
-
+            agendamentos = supabase.table(agendamentos).select('*').like('data_hora_inicio', f'{data}%').execute().data
         except Exception as e:
             return f"ERRO: {e}"
         
         finally:
-            db.close()
             return agendamentos
 
         

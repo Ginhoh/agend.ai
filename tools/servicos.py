@@ -8,7 +8,7 @@ def servicos_function(mcp):
     def adicionar_servico(nome: str, duracao_minutos: int, preco: float )-> str:
         """Adiciona um novo serviço"""
         try:
-            supabase.table('servicos').insert({'nome': nome.title(), 'duracao_minutos': duracao_minutos, 'preco': preco})
+            supabase.table('servicos').insert({'nome': nome.title(), 'duracao_minutos': duracao_minutos, 'preco': preco}).execute()
             return "Serviço inserido com sucesso!"
         except Exception as e:
             return f'ERRO: {e}'

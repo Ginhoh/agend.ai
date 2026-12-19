@@ -84,3 +84,23 @@ Traceback (most recent call last):
 UnboundLocalError: cannot access local variable 'data' where it is not associated with a value
 18/12/2026 : 09:49:13 | INFO | CHAMADA | listar_horarios_trabalho_pelo_barbeiro_id | args=() kwargs={'barbeiro_id': 1}
 18/12/2026 : 09:49:15 | INFO | OK        | listar_horarios_trabalho_pelo_barbeiro_id | 1779 ms | retorno=Nenhum horário de trabalho encontrado!
+18/12/2026 : 22:45:27 | INFO | CHAMADA | adicionar_barbeiro | args=() kwargs={'nome': 'Picheira'}
+18/12/2026 : 22:45:28 | INFO | OK        | adicionar_barbeiro | 627 ms | retorno=Barbeiro inserido com sucesso!
+18/12/2026 : 22:47:09 | INFO | CHAMADA | buscar_barbeiro_pelo_nome | args=() kwargs={'nome': 'Picheira'}
+18/12/2026 : 22:47:11 | INFO | OK        | buscar_barbeiro_pelo_nome | 1362 ms | retorno=[{'id': 1, 'nome': 'Picheira', 'ativo': True}]
+18/12/2026 : 22:47:17 | INFO | CHAMADA | adicionar_horario_trabalho | args=() kwargs={'barbeiro_id': 1, 'dia_semana': 'segunda', 'hora_inicio': '08:00', 'hora_fim': '17:00'}
+18/12/2026 : 22:47:18 | INFO | OK        | adicionar_horario_trabalho | 1294 ms | retorno=Horário adicionado!
+18/12/2026 : 22:48:33 | INFO | CHAMADA | buscar_cliente_pelo_nome | args=() kwargs={'nome': 'barrilo'}
+18/12/2026 : 22:48:35 | INFO | OK        | buscar_cliente_pelo_nome | 1246 ms | retorno=Nenhum cliente encontrado!
+18/12/2026 : 22:49:30 | INFO | CHAMADA | buscar_cliente_pelo_email | args=() kwargs={'email': 'barrilo@email.com'}
+18/12/2026 : 22:49:32 | INFO | OK        | buscar_cliente_pelo_email | 1569 ms | retorno=Nenhum cliente encontrado!
+18/12/2026 : 22:50:55 | INFO | CHAMADA | adicionar_cliente | args=() kwargs={'nome': 'Barrilo', 'email': 'barrilo@raul.com', 'telefone': '74985346515', 'data_nascimento': '01/01/1990'}
+18/12/2026 : 22:50:57 | INFO | OK        | adicionar_cliente | 1427 ms | retorno=Dado inserido com sucesso!
+18/12/2026 : 22:51:53 | INFO | CHAMADA | adicionar_servico | args=() kwargs={'nome': 'Sobrancelha', 'duracao_minutos': 5, 'preco': 10.0}
+18/12/2026 : 22:51:54 | INFO | OK        | adicionar_servico | 477 ms | retorno=Serviço inserido com sucesso!
+18/12/2026 : 22:54:12 | INFO | CHAMADA | adicionar_servico | args=() kwargs={'nome': 'Sobrancelha', 'duracao_minutos': 5, 'preco': 10.0}
+18/12/2026 : 22:54:13 | INFO | OK        | adicionar_servico | 1883 ms | retorno=Serviço inserido com sucesso!
+18/12/2026 : 22:54:20 | INFO | CHAMADA | listar_servicos | args=() kwargs={}
+18/12/2026 : 22:54:22 | INFO | OK        | listar_servicos | 1424 ms | retorno=[{'id': 1, 'nome': 'Cabelo', 'duracao_minutos': 40, 'preco': 25}, {'id': 2, 'nome': 'Sobrancelha', 'duracao_minutos': 5, 'preco': 10}]
+18/12/2026 : 22:56:32 | INFO | CHAMADA | listar_servicos | args=() kwargs={}
+18/12/2026 : 22:56:33 | INFO | OK        | listar_servicos | 1738 ms | retorno=[{'id': 1, 'nome': 'Cabelo', 'duracao_minutos': 40, 'preco': 25}, {'id': 2, 'nome': 'Sobrancelha', 'duracao_minutos': 5, 'preco': 10}]
