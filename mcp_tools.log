@@ -1,106 +1,39 @@
-10/12/2026 : 21:28:13 | INFO | CHAMADA | ultimo_agendamento_cliente | args=() kwargs={'id_cliente': 6}
-10/12/2026 : 21:28:13 | INFO | OK        | ultimo_agendamento_cliente | 2 ms | retorno=
-Id do Barbeiro: 6
-Id do Cliente: 2
-Serviço: 1
-Data: 20/11/2026 10:00
-Fim: 20/11/2026 10:30
-Status: Confirmado
-10/12/2026 : 21:30:07 | INFO | CHAMADA | ultimo_agendamento_cliente | args=() kwargs={'id_cliente': 10}
-10/12/2026 : 21:30:07 | INFO | OK        | ultimo_agendamento_cliente | 3 ms | retorno=
-Id do Barbeiro: 10
-Id do Cliente: 3
-Serviço: 1
-Data: 26/12/2026 10:00
-Fim: 26/12/2026 10:30
-Status: Confirmado
-14/12/2026 : 21:25:31 | INFO | CHAMADA | listar_agendamentos_dia | args=() kwargs={'data': '15/12/2026'}
-14/12/2026 : 21:25:31 | INFO | OK        | listar_agendamentos_dia | 4 ms | retorno={}
-16/12/2026 : 22:22:13 | INFO | CHAMADA | adicionar_cliente | args=() kwargs={'nome': 'Igor Jerônimo', 'email': 'igorjeronimo2007@gmail.com', 'telefone': '74981233247', 'data_nascimento': '24/05/2007'}
-16/12/2026 : 22:22:15 | INFO | OK        | adicionar_cliente | 2273 ms | retorno=Dado inserido com sucesso!
-17/12/2026 : 20:47:12 | INFO | CHAMADA | adicionar_cliente | args=() kwargs={'nome': 'Igor Jerônimo', 'email': 'igorjeronimo2007@gmail.com', 'telefone': '74981233247', 'data_nascimento': '2007-05-24'}
-17/12/2026 : 20:47:15 | INFO | OK        | adicionar_cliente | 2304 ms | retorno=Dado inserido com sucesso!
-17/12/2026 : 21:13:02 | INFO | CHAMADA | buscar_cliente_pelo_id | args=() kwargs={'id': 2}
-17/12/2026 : 21:13:04 | INFO | OK        | buscar_cliente_pelo_id | 2027 ms | retorno=Cliente não encontrado
-17/12/2026 : 21:14:58 | INFO | CHAMADA | buscar_cliente_pelo_id | args=() kwargs={'id': 2}
-17/12/2026 : 21:14:59 | INFO | OK        | buscar_cliente_pelo_id | 1430 ms | retorno=[{'id': 2, 'nome': 'Igor Jerônimo', 'email': 'igorjeronimo2007@gmail.com', 'telefone': '74981233247', 'data_nascimento': '2007-05-24', 'ativo': True}]
-17/12/2026 : 21:16:37 | INFO | CHAMADA | buscar_cliente_pelo_id | args=() kwargs={'id': 2}
-17/12/2026 : 21:16:38 | INFO | OK        | buscar_cliente_pelo_id | 1425 ms | retorno=[{'nome': 'Igor Jerônimo', 'email': 'igorjeronimo2007@gmail.com', 'telefone': '74981233247', 'ativo': True}]
-17/12/2026 : 21:18:34 | INFO | CHAMADA | buscar_cliente_pelo_id | args=() kwargs={'id': 2}
-17/12/2026 : 21:18:36 | INFO | OK        | buscar_cliente_pelo_id | 1745 ms | retorno=data=[{'nome': 'Igor Jerônimo', 'email': 'igorjeronimo2007@gmail.com', 'telefone': '74981233247', 'ativo': True}] count=None
-17/12/2026 : 21:19:59 | INFO | CHAMADA | buscar_cliente_pelo_id | args=() kwargs={'id': 2}
-17/12/2026 : 21:20:00 | INFO | OK        | buscar_cliente_pelo_id | 1292 ms | retorno=data=[{'nome': 'Igor Jerônimo', 'email': 'igorjeronimo2007@gmail.com', 'telefone': '74981233247', 'ativo': True}] count=None
-17/12/2026 : 21:21:13 | INFO | CHAMADA | buscar_cliente_pelo_id | args=() kwargs={'id': 2}
-17/12/2026 : 21:21:14 | INFO | OK        | buscar_cliente_pelo_id | 1416 ms | retorno=nome (email), telefone [ativo]
-17/12/2026 : 21:25:27 | INFO | CHAMADA | buscar_cliente_pelo_id | args=() kwargs={'id': 2}
-17/12/2026 : 21:25:29 | INFO | OK        | buscar_cliente_pelo_id | 1961 ms | retorno=[{'nome': 'Igor Jerônimo', 'email': 'igorjeronimo2007@gmail.com', 'telefone': '74981233247', 'ativo': True}]
-17/12/2026 : 21:59:58 | INFO | CHAMADA | listar_clientes | args=() kwargs={}
-17/12/2026 : 22:00:00 | INFO | OK        | listar_clientes | 2040 ms | retorno=[{'id': 2, 'nome': 'Igor Jerônimo', 'email': 'igorjeronimo2007@gmail.com', 'telefone': '74981233247', 'data_nascimento': '2007-05-24', 'ativo': True}]
-17/12/2026 : 22:01:13 | INFO | CHAMADA | listar_clientes | args=() kwargs={}
-17/12/2026 : 22:01:15 | INFO | OK        | listar_clientes | 1370 ms | retorno={'id': ['nome', 'email', 'telefone', 'ativo']}
-18/12/2026 : 09:35:07 | INFO | CHAMADA | adicionar_barbeiro | args=() kwargs={'nome': 'Adonias Silva'}
-18/12/2026 : 09:35:10 | INFO | OK        | adicionar_barbeiro | 2411 ms | retorno=Barbeiro inserido com sucesso!
-18/12/2026 : 09:35:35 | INFO | CHAMADA | listar_barbeiros | args=() kwargs={}
-18/12/2026 : 09:35:35 | INFO | OK        | listar_barbeiros | 694 ms | retorno=[{'id': 1, 'nome': 'Adonias Silva', 'ativo': True}]
-18/12/2026 : 09:35:56 | INFO | CHAMADA | listar_horarios_trabalho_pelo_barbeiro_id | args=() kwargs={'barbeiro_id': 1}
-18/12/2026 : 09:35:57 | ERROR | ERRO  | listar_horarios_trabalho_pelo_barbeiro_id
+22/12/2026 : 22:25:46 | INFO | CHAMADA | ultimo_agendamento_cliente | args=() kwargs={'id_cliente': 1}
+22/12/2026 : 22:25:47 | ERROR | ERRO  | ultimo_agendamento_cliente
 Traceback (most recent call last):
   File "C:\Users\igorj\OneDrive\Documentos\VsCode\ConsultaDB\loggs\decorators.py", line 11, in wrapper
     resultado = func(*args, **kwargs)
-  File "C:\Users\igorj\OneDrive\Documentos\VsCode\ConsultaDB\tools\horarios_trabalho.py", line 58, in listar_horarios_trabalho_pelo_barbeiro_id
-    return data
-           ^^^^
+  File "C:\Users\igorj\OneDrive\Documentos\VsCode\ConsultaDB\tools\agendamentos.py", line 120, in ultimo_agendamento_cliente
+    return data[-1] if data else output
+                       ^^^^
 UnboundLocalError: cannot access local variable 'data' where it is not associated with a value
-18/12/2026 : 09:39:33 | INFO | CHAMADA | listar_barbeiros | args=() kwargs={}
-18/12/2026 : 09:39:34 | INFO | OK        | listar_barbeiros | 1549 ms | retorno=[{'id': 1, 'nome': 'Adonias Silva', 'ativo': True}]
-18/12/2026 : 09:39:41 | INFO | CHAMADA | listar_horarios_trabalho_pelo_barbeiro_id | args=() kwargs={'barbeiro_id': 1}
-18/12/2026 : 09:39:41 | ERROR | ERRO  | listar_horarios_trabalho_pelo_barbeiro_id
-Traceback (most recent call last):
-  File "C:\Users\igorj\OneDrive\Documentos\VsCode\ConsultaDB\loggs\decorators.py", line 11, in wrapper
-    resultado = func(*args, **kwargs)
-  File "C:\Users\igorj\OneDrive\Documentos\VsCode\ConsultaDB\tools\horarios_trabalho.py", line 58, in listar_horarios_trabalho_pelo_barbeiro_id
-    return data if data else "Nenhum horário de trabalho encontrado!"
-                   ^^^^
-UnboundLocalError: cannot access local variable 'data' where it is not associated with a value
-18/12/2026 : 09:42:20 | INFO | CHAMADA | buscar_barbeiro_pelo_id | args=() kwargs={'id': 1}
-18/12/2026 : 09:42:22 | INFO | OK        | buscar_barbeiro_pelo_id | 1997 ms | retorno=[{'id': 1, 'nome': 'Adonias Silva', 'ativo': True}]
-18/12/2026 : 09:42:32 | INFO | CHAMADA | listar_horarios_trabalho_pelo_barbeiro_id | args=() kwargs={'barbeiro_id': 1}
-18/12/2026 : 09:42:33 | ERROR | ERRO  | listar_horarios_trabalho_pelo_barbeiro_id
-Traceback (most recent call last):
-  File "C:\Users\igorj\OneDrive\Documentos\VsCode\ConsultaDB\loggs\decorators.py", line 11, in wrapper
-    resultado = func(*args, **kwargs)
-  File "C:\Users\igorj\OneDrive\Documentos\VsCode\ConsultaDB\tools\horarios_trabalho.py", line 58, in listar_horarios_trabalho_pelo_barbeiro_id
-    return data if data else "Nenhum horário de trabalho encontrado!"
-                   ^^^^
-UnboundLocalError: cannot access local variable 'data' where it is not associated with a value
-18/12/2026 : 09:45:28 | INFO | CHAMADA | listar_horarios_trabalho_pelo_barbeiro_id | args=() kwargs={'barbeiro_id': 1}
-18/12/2026 : 09:45:30 | ERROR | ERRO  | listar_horarios_trabalho_pelo_barbeiro_id
-Traceback (most recent call last):
-  File "C:\Users\igorj\OneDrive\Documentos\VsCode\ConsultaDB\loggs\decorators.py", line 11, in wrapper
-    resultado = func(*args, **kwargs)
-  File "C:\Users\igorj\OneDrive\Documentos\VsCode\ConsultaDB\tools\horarios_trabalho.py", line 59, in listar_horarios_trabalho_pelo_barbeiro_id
-    return data if data else "Nenhum horário de trabalho encontrado!"
-                   ^^^^
-UnboundLocalError: cannot access local variable 'data' where it is not associated with a value
-18/12/2026 : 09:49:13 | INFO | CHAMADA | listar_horarios_trabalho_pelo_barbeiro_id | args=() kwargs={'barbeiro_id': 1}
-18/12/2026 : 09:49:15 | INFO | OK        | listar_horarios_trabalho_pelo_barbeiro_id | 1779 ms | retorno=Nenhum horário de trabalho encontrado!
-18/12/2026 : 22:45:27 | INFO | CHAMADA | adicionar_barbeiro | args=() kwargs={'nome': 'Picheira'}
-18/12/2026 : 22:45:28 | INFO | OK        | adicionar_barbeiro | 627 ms | retorno=Barbeiro inserido com sucesso!
-18/12/2026 : 22:47:09 | INFO | CHAMADA | buscar_barbeiro_pelo_nome | args=() kwargs={'nome': 'Picheira'}
-18/12/2026 : 22:47:11 | INFO | OK        | buscar_barbeiro_pelo_nome | 1362 ms | retorno=[{'id': 1, 'nome': 'Picheira', 'ativo': True}]
-18/12/2026 : 22:47:17 | INFO | CHAMADA | adicionar_horario_trabalho | args=() kwargs={'barbeiro_id': 1, 'dia_semana': 'segunda', 'hora_inicio': '08:00', 'hora_fim': '17:00'}
-18/12/2026 : 22:47:18 | INFO | OK        | adicionar_horario_trabalho | 1294 ms | retorno=Horário adicionado!
-18/12/2026 : 22:48:33 | INFO | CHAMADA | buscar_cliente_pelo_nome | args=() kwargs={'nome': 'barrilo'}
-18/12/2026 : 22:48:35 | INFO | OK        | buscar_cliente_pelo_nome | 1246 ms | retorno=Nenhum cliente encontrado!
-18/12/2026 : 22:49:30 | INFO | CHAMADA | buscar_cliente_pelo_email | args=() kwargs={'email': 'barrilo@email.com'}
-18/12/2026 : 22:49:32 | INFO | OK        | buscar_cliente_pelo_email | 1569 ms | retorno=Nenhum cliente encontrado!
-18/12/2026 : 22:50:55 | INFO | CHAMADA | adicionar_cliente | args=() kwargs={'nome': 'Barrilo', 'email': 'barrilo@raul.com', 'telefone': '74985346515', 'data_nascimento': '01/01/1990'}
-18/12/2026 : 22:50:57 | INFO | OK        | adicionar_cliente | 1427 ms | retorno=Dado inserido com sucesso!
-18/12/2026 : 22:51:53 | INFO | CHAMADA | adicionar_servico | args=() kwargs={'nome': 'Sobrancelha', 'duracao_minutos': 5, 'preco': 10.0}
-18/12/2026 : 22:51:54 | INFO | OK        | adicionar_servico | 477 ms | retorno=Serviço inserido com sucesso!
-18/12/2026 : 22:54:12 | INFO | CHAMADA | adicionar_servico | args=() kwargs={'nome': 'Sobrancelha', 'duracao_minutos': 5, 'preco': 10.0}
-18/12/2026 : 22:54:13 | INFO | OK        | adicionar_servico | 1883 ms | retorno=Serviço inserido com sucesso!
-18/12/2026 : 22:54:20 | INFO | CHAMADA | listar_servicos | args=() kwargs={}
-18/12/2026 : 22:54:22 | INFO | OK        | listar_servicos | 1424 ms | retorno=[{'id': 1, 'nome': 'Cabelo', 'duracao_minutos': 40, 'preco': 25}, {'id': 2, 'nome': 'Sobrancelha', 'duracao_minutos': 5, 'preco': 10}]
-18/12/2026 : 22:56:32 | INFO | CHAMADA | listar_servicos | args=() kwargs={}
-18/12/2026 : 22:56:33 | INFO | OK        | listar_servicos | 1738 ms | retorno=[{'id': 1, 'nome': 'Cabelo', 'duracao_minutos': 40, 'preco': 25}, {'id': 2, 'nome': 'Sobrancelha', 'duracao_minutos': 5, 'preco': 10}]
+22/12/2026 : 22:28:51 | INFO | CHAMADA | ultimo_agendamento_cliente | args=() kwargs={'id_cliente': 1}
+22/12/2026 : 22:28:53 | INFO | OK        | ultimo_agendamento_cliente | 1852 ms | retorno={'id_cliente': 1, 'barbeiro_id': 1, 'servico_id': 1, 'data_hora_inicio': '22/12/2026 08:00:00', 'data_hora_fim': '22/12/2026 08:40:00', 'status': 'Confirmado'}
+22/12/2026 : 22:30:09 | INFO | CHAMADA | agendamentos_disponiveis_dia_por_barbeiro | args=() kwargs={'barbeiro_id': 1, 'data': '22/12/2026'}
+22/12/2026 : 22:30:10 | INFO | OK        | agendamentos_disponiveis_dia_por_barbeiro | 1219 ms | retorno=[]
+22/12/2026 : 22:34:47 | INFO | CHAMADA | agendamentos_disponiveis_dia_por_barbeiro | args=() kwargs={'barbeiro_id': 1, 'data': '22/12/2026'}
+22/12/2026 : 22:34:50 | INFO | OK        | agendamentos_disponiveis_dia_por_barbeiro | 2570 ms | retorno=[]
+22/12/2026 : 22:40:33 | INFO | CHAMADA | agendamentos_disponiveis_dia_por_barbeiro | args=() kwargs={'barbeiro_id': 1, 'data': '22/12/2026'}
+22/12/2026 : 22:40:35 | INFO | OK        | agendamentos_disponiveis_dia_por_barbeiro | 2303 ms | retorno=[]
+22/12/2026 : 22:41:24 | INFO | CHAMADA | agendar_servico | args=() kwargs={'id_cliente': 1, 'barbeiro_id': 1, 'servico': 1, 'data_hora_inicio': '30/12/2026 11:00', 'data_hora_fim': '30/12/2026 11:40'}
+22/12/2026 : 22:41:24 | INFO | OK        | agendar_servico | 0 ms | retorno=Agendamento inserido com sucesso!
+22/12/2026 : 22:43:18 | INFO | CHAMADA | agendar_servico | args=() kwargs={'id_cliente': 1, 'barbeiro_id': 1, 'servico': 1, 'data_hora_inicio': '30/12/2026 11:00', 'data_hora_fim': '30/12/2026 11:40'}
+22/12/2026 : 22:43:20 | INFO | OK        | agendar_servico | 1626 ms | retorno=Não foi possível inserir um novo agendamento
+22/12/2026 : 22:45:20 | INFO | CHAMADA | agendar_servico | args=() kwargs={'id_cliente': 1, 'barbeiro_id': 1, 'servico': 1, 'data_hora_inicio': '30/12/2026 11:00', 'data_hora_fim': '30/12/2026 11:40'}
+22/12/2026 : 22:45:22 | INFO | OK        | agendar_servico | 1291 ms | retorno=Não foi possível inserir um novo agendamento
+22/12/2026 : 22:47:33 | INFO | CHAMADA | adicionar_horario_trabalho | args=() kwargs={'barbeiro_id': 1, 'dia_semana': 'Sexta', 'hora_inicio': '08:00', 'hora_fim': '17:00'}
+22/12/2026 : 22:47:34 | INFO | OK        | adicionar_horario_trabalho | 1120 ms | retorno=Horário adicionado!
+22/12/2026 : 22:49:56 | INFO | CHAMADA | agendar_servico | args=() kwargs={'id_cliente': 1, 'barbeiro_id': 1, 'servico': 1, 'data_hora_inicio': '30/12/2026 10:00', 'data_hora_fim': '30/12/2026 10:40'}
+22/12/2026 : 22:49:58 | INFO | OK        | agendar_servico | 1653 ms | retorno=Não foi possível inserir um novo agendamento
+22/12/2026 : 22:56:01 | INFO | CHAMADA | agendar_servico | args=() kwargs={'id_cliente': 1, 'barbeiro_id': 1, 'servico': 1, 'data_hora_inicio': '30/12/2026 11:00', 'data_hora_fim': '30/12/2026 11:40'}
+22/12/2026 : 22:56:03 | INFO | OK        | agendar_servico | 2304 ms | retorno=Agendamento inserido com sucesso!
+22/12/2026 : 22:56:55 | INFO | CHAMADA | agendamentos_disponiveis_dia_por_barbeiro | args=() kwargs={'barbeiro_id': 1, 'data': '30/12/2026'}
+22/12/2026 : 22:56:56 | INFO | OK        | agendamentos_disponiveis_dia_por_barbeiro | 1058 ms | retorno=['30/12/2026 08:00', '30/12/2026 08:40', '30/12/2026 09:20', '30/12/2026 10:00', '30/12/2026 12:00', '30/12/2026 12:40', '30/12/2026 13:20', '30/12/2026 14:00', '30/12/2026 14:40', '30/12/2026 15:20', '30/12/2026 16:00', '30/12/2026 16:40']
+22/12/2026 : 23:00:52 | INFO | CHAMADA | listar_barbeiros | args=() kwargs={}
+22/12/2026 : 23:00:54 | INFO | OK        | listar_barbeiros | 1686 ms | retorno=[{'id': 1, 'nome': 'Picheira', 'ativo': True}]
+22/12/2026 : 23:01:02 | INFO | CHAMADA | adicionar_bloqueio | args=() kwargs={'nome': 'Feriado', 'barbeiro_id': 1, 'data_hora_inicio': '25/12/2026 00:00', 'data_hora_fim': '25/12/2026 23:59'}
+22/12/2026 : 23:01:02 | INFO | CHAMADA | adicionar_bloqueio | args=() kwargs={'nome': 'Feriado', 'barbeiro_id': 1, 'data_hora_inicio': '31/12/2026 00:00', 'data_hora_fim': '31/12/2026 23:59'}
+22/12/2026 : 23:01:04 | INFO | OK        | adicionar_bloqueio | 1764 ms | retorno=None
+22/12/2026 : 23:01:04 | INFO | OK        | adicionar_bloqueio | 1782 ms | retorno=None
+22/12/2026 : 23:01:53 | INFO | CHAMADA | buscar_bloqueio_pelo_barbeiro_id | args=() kwargs={'barbeiro_id': 1}
+22/12/2026 : 23:01:54 | INFO | OK        | buscar_bloqueio_pelo_barbeiro_id | 1284 ms | retorno=[{'nome': 'Feriado', 'barbeiro_id': 1, 'data_hora_inicio': '31/12/2026 00:00', 'data_hora_fim': '31/12/2026 23:59'}, {'nome': 'Feriado', 'barbeiro_id': 1, 'data_hora_inicio': '25/12/2026 00:00', 'data_hora_fim': '25/12/2026 23:59'}]

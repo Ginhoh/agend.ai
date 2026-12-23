@@ -13,13 +13,13 @@ def dia_semana_data(data:str)->str:
         # Retorna um número de 0 (segunda) a 6 (domingo)
         numero_dia = d.weekday()
         match numero_dia:
-            case 0: return "segunda"
-            case 1: return "terca"
-            case 2: return "quarta"
-            case 3: return "quinta"
-            case 4: return "sexta"
-            case 5: return "sabado"
-            case 6: return "domingo"
+            case 0: return "Segunda"
+            case 1: return "Terca"
+            case 2: return "Quarta"
+            case 3: return "Quinta"
+            case 4: return "Sexta"
+            case 5: return "Sabado"
+            case 6: return "Domingo"
 
 
 def agendamentos_function(mcp):
@@ -36,10 +36,10 @@ def agendamentos_function(mcp):
             supabase.table('agendamentos').insert({
                 "id_cliente": id_cliente,
                 "barbeiro_id": barbeiro_id,
-                "servico": servico,
+                "servico_id": servico,
                 "data_hora_inicio": data_hora_inicio,
                 "data_hora_fim": data_hora_fim
-            })
+            }).execute()
             output = "Agendamento inserido com sucesso!"
 
         except Exception as e:
@@ -88,7 +88,7 @@ def agendamentos_function(mcp):
         """Busca os detalhes de um agendamento específico"""
         output = "Não foi possível consultar o agendamento"
         try:
-            data =supabase.table('agendamentos').select("id_cliente", "barbeiro_id", "servico", "data_hora_inicio", "data_hora_fim", "status").eq('id', id).execute().data
+            data =supabase.table('agendamentos').select("id_cliente", "barbeiro_id", "servico_id", "data_hora_inicio", "data_hora_fim", "status").eq('id', id).execute().data
                      
         except Exception as e:
             return f"ERRO: {e}"
@@ -101,7 +101,7 @@ def agendamentos_function(mcp):
         """Lista agendamentos de um cliente (histórico/futuro)"""
         output = {}
         try:
-            data = supabase.table('agendamentos').select("id_cliente", "barbeiro_id", "servico", "data_hora_inicio", "data_hora_fim", "status").eq('id_cliente', id_cliente).execute().data
+            data = supabase.table('agendamentos').select("id_cliente", "barbeiro_id", "servico_id", "data_hora_inicio", "data_hora_fim", "status").eq('id_cliente', id_cliente).execute().data
         except Exception as e:
             return f"ERRO: {e}"
         finally:
@@ -113,7 +113,7 @@ def agendamentos_function(mcp):
         """Lista agendamentos de um cliente (histórico/futuro)"""
         output = "Agendamento não encontrado"
         try:
-            data = supabase.table('agendamentos').select("id_cliente", "barbeiro_id", "servico", "data_hora_inicio", "data_hora_fim", "status").eq('id_cliente', id_cliente).execute().data
+            data = supabase.table('agendamentos').select("id_cliente", "barbeiro_id", "servico_id", "data_hora_inicio", "data_hora_fim", "status").eq('id_cliente', id_cliente).execute().data
         except Exception as e:
             return f"ERRO: {e}"
         finally:
@@ -126,7 +126,7 @@ def agendamentos_function(mcp):
         """Lista agendamentos de um cliente (histórico/futuro)"""
         output = {}
         try:
-            data = supabase.table('agendamentos').select("id_cliente", "barbeiro_id", "servico", "data_hora_inicio", "data_hora_fim", "status").eq('barbeiro_id', barbeiro_id).execute().data
+            data = supabase.table('agendamentos').select("id_cliente", "barbeiro_id", "servico_id", "data_hora_inicio", "data_hora_fim", "status").eq('barbeiro_id', barbeiro_id).execute().data
         except Exception as e:
             return f"ERRO: {e}"
         finally:
@@ -138,7 +138,7 @@ def agendamentos_function(mcp):
         """Lista o último agendamento de um barbeiro (histórico/futuro)"""
         output = {}
         try:
-            data = supabase.table('agendamentos').select("id_cliente", "barbeiro_id", "servico", "data_hora_inicio", "data_hora_fim", "status").eq('barbeiro_id', barbeiro_id).execute().data
+            data = supabase.table('agendamentos').select("id_cliente", "barbeiro_id", "servico_id", "data_hora_inicio", "data_hora_fim", "status").eq('barbeiro_id', barbeiro_id).execute().data
         except Exception as e:
             return f"ERRO: {e}"
         finally:
@@ -179,38 +179,26 @@ def agendamentos_function(mcp):
         horarios_possiveis = []
 
         try:
-            db = Connection('db.db')
-            cursor = Cursor(db)
-
-            cursor.execute("""SELECT id, nome, duracao_minutos FROM servicos""")
             servicos = {}
             dados_servico = supabase.table('servicos').select('id', 'nome', 'duracao_minutos').execute().data
 
-            for id, nome, duracao_minutos in dados_servico:
-                servicos[id] = (nome,duracao_minutos)
+            for result in dados_servico:
+                servicos[result['id']] = (result['nome'], result['duracao_minutos'])
 
-            cursor.execute("""SELECT hora_inicio, hora_fim FROM horarios_trabalho WHERE dia_semana = (?) AND barbeiro_id = (?)""", (dia_semana_data(data),barbeiro_id,))
-            dados_horarios = cursor.fetchall()
-            hora_inicio, hora_fim = dados_horarios[0]
+            dados_horarios = supabase.table('horarios_trabalho').select('hora_inicio', 'hora_fim').eq('dia_semana', dia_semana_data(data).title()).eq('barbeiro_id', barbeiro_id).execute().data
 
-            cursor.execute("""SELECT * FROM agendamentos 
-            WHERE data_hora_inicio LIKE ? AND barbeiro_id = ?""",(f'{data}%',barbeiro_id,))
-            dados_agendamentos = cursor.fetchall()
+            hora_inicio = dados_horarios[0]['hora_inicio']
+            hora_fim = dados_horarios[0]['hora_fim']
 
+            dados_agendamentos = supabase.table('agendamentos').select('*').like('data_hora_inicio', f'{data}%').eq('barbeiro_id', barbeiro_id).execute().data
             agendamentos = {}
-
-            for id, id_cliente, id_barbeiro, servico, data_hora_inicio, data_hora_final, status in dados_agendamentos:
-                agendamentos[id] = {'Id do Barbeiro': id_barbeiro,'Id do Cliente': id_cliente,'Serviço': servico,'Data': datetime.strptime(data_hora_inicio, "%d/%m/%Y %H:%M"),'Fim': datetime.strptime(data_hora_final, "%d/%m/%Y %H:%M"),'Status': status}          
+            for info in dados_agendamentos:
+                agendamentos[info['id']] = {'Id do Barbeiro': info['barbeiro_id'],'Id do Cliente': info['id_cliente'],'Serviço': info['servico_id'],'Data': datetime.strptime(info['data_hora_inicio'], "%d/%m/%Y %H:%M"),'Fim': datetime.strptime(info['data_hora_fim'], "%d/%m/%Y %H:%M"),'Status': info['status']}          
 
             inicio_janela = datetime.strptime(f'{data} {hora_inicio}',"%d/%m/%Y %H:%M")
             fim_janela = datetime.strptime(f'{data} {hora_fim}',"%d/%m/%Y %H:%M")
 
-            cursor.execute("""SELECT nome, data_hora_inicio, data_hora_fim  FROM bloqueios WHERE barbeiro_id = ?""",(barbeiro_id,))
-            dados_bloqueios = cursor.fetchall()
-            bloqueios = []
-
-            for nome, dt_ini, dt_fnl in dados_bloqueios:
-                bloqueios.append({"nome":nome, 'inicio': datetime.strptime(f'{dt_ini}',"%d/%m/%Y %H:%M"), 'fim':datetime.strptime(f'{dt_fnl}',"%d/%m/%Y %H:%M")})
+            bloqueios = supabase.table('bloqueios').select('nome', 'data_hora_inicio', 'data_hora_fim').eq('barbeiro_id', barbeiro_id).execute().data
         
             nome_servico, duracao_servico = servicos[1]
             duracao_servico = timedelta(minutes=int(duracao_servico))
@@ -255,7 +243,6 @@ def agendamentos_function(mcp):
             return f"ERRO: {e}"
         
         finally:
-            db.close()
             return horarios_possiveis
 
     @mcp.tool()
