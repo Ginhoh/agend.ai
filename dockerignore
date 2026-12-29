@@ -1,0 +1,25 @@
+# Segredos: nunca entram na imagem (as variáveis vão por env_file / painel da hospedagem)
+.env
+.env.*
+
+# Ambiente e cache do Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Bancos e logs locais (em produção o banco é o Supabase)
+*.db
+*.sqlite
+*.log
+
+# Controle de versão e editor
+.git/
+.gitignore
+.vscode/
+.idea/
+
+# Arquivos do próprio Docker
+Dockerfile
+docker-compose.yml
+.dockerignore

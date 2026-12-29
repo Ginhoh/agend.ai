@@ -1,0 +1,13 @@
+services:
+  agendai:
+    build: .
+    container_name: agendai
+    env_file: .env                      # as variáveis entram em tempo de execução, não na imagem
+    environment:
+      CHECKPOINT_DB: /data/checkpoints.db
+    volumes:
+      - agendai_data:/data              # memória das conversas sobrevive a reinícios
+    restart: unless-stopped
+
+volumes:
+  agendai_data:
