@@ -1,47 +1,51 @@
 import net_fix
-import os
-from dotenv import load_dotenv  
-#import telebot
-from telebot.async_telebot import AsyncTeleBot
-from agent.brain import main
 import asyncio
+import logging
+import os
+import sys
+from dotenv import load_dotenv
+from telebot.async_telebot import AsyncTeleBot
 
 load_dotenv()
-TELEBOT_API_KEY = os.getenv("TELEBOT_API_KEY")
 
-#bot = telebot.TeleBot(TELEBOT_API_KEY)
+obrigatorias = ["TELEBOT_API_KEY", "GOOGLE_API_KEY", "SUPABASE_URL", "SUPABASE_SECRET_KEY"]
+faltando = [nome for nome in obrigatorias if not os.getenv(nome)]
+if faltando:
+    sys.exit(f"Variáveis de ambiente faltando: {', '.join(faltando)}")
 
-# @bot.message_handler(['start'])
-# def start(msg:telebot.types.Message):
-#     bot.reply_to(msg, "Bot Funcionando!")
+from agent.brain import main
 
-# @bot.message_handler(content_types=['text'])
-# def agent(call: telebot.types.Message):
-#     try:
-#         resposta = asyncio.run(main(call.text))
-#         bot.reply_to(call, resposta)
-#     except Exception as e:
-#         bot.reply_to(call, f"ERRO: {e}")
+# IDs do Telegram autorizados, separados por vírgula. "*" libera para qualquer pessoa.
+PERMITIDOS = {i.strip() for i in os.getenv("TELEGRAM_ALLOWED_IDS", "").split(",") if i.strip()}
 
-# bot.infinity_polling()
+bot = AsyncTeleBot(os.getenv("TELEBOT_API_KEY"))
 
 
+def autorizado(msg) -> bool:
+    return "*" in PERMITIDOS or str(msg.from_user.id) in PERMITIDOS
 
-# ASSÍNCRONO
-bot = AsyncTeleBot(TELEBOT_API_KEY)
 
 @bot.message_handler(commands=['start'])
 async def start(msg):
+    if not autorizado(msg):
+        await bot.reply_to(msg, f"Acesso não autorizado. Seu ID é {msg.from_user.id}.")
+        return
     await bot.reply_to(msg, "Bot Funcionando!")
 
-@bot.message_handler(func = lambda message: True)
-async def agent(call):
+
+@bot.message_handler(func=lambda message: True)
+async def agent(msg):
+    if not autorizado(msg):
+        await bot.reply_to(msg, f"Acesso não autorizado. Seu ID é {msg.from_user.id}.")
+        return
     try:
-        resposta = await main(call.text)
-        await bot.reply_to(call, resposta)
-        
-    except Exception as e:
-        await bot.reply_to(call, f"ERRO: {e}")
+        # uma memória de conversa separada para cada chat
+        resposta = await main(msg.text, f"telegram:{msg.chat.id}")
+        await bot.reply_to(msg, resposta)
+    except Exception:
+        logging.exception("Falha ao responder o chat %s", msg.chat.id)
+        await bot.reply_to(msg, "Tive um problema técnico. Tente novamente em alguns minutos.")
 
 
-asyncio.run(bot.polling())
+# infinity_polling volta a escutar sozinho depois de uma queda de rede
+asyncio.run(bot.infinity_polling())
