@@ -250,7 +250,7 @@ def agendamentos_function(mcp):
     def listar_agendamentos_dia(data: str):
         """Lista serviços agendados em um determinado dia."""
         try:
-            agendamentos = supabase.table(agendamentos).select('*').like('data_hora_inicio', f'{data}%').execute().data
+            agendamentos = supabase.table('agendamentos').select('*').like('data_hora_inicio', f'{data}%').execute().data
         except Exception as e:
             return f"ERRO: {e}"
         

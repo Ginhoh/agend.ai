@@ -37,3 +37,30 @@ UnboundLocalError: cannot access local variable 'data' where it is not associate
 22/12/2026 : 23:01:04 | INFO | OK        | adicionar_bloqueio | 1782 ms | retorno=None
 22/12/2026 : 23:01:53 | INFO | CHAMADA | buscar_bloqueio_pelo_barbeiro_id | args=() kwargs={'barbeiro_id': 1}
 22/12/2026 : 23:01:54 | INFO | OK        | buscar_bloqueio_pelo_barbeiro_id | 1284 ms | retorno=[{'nome': 'Feriado', 'barbeiro_id': 1, 'data_hora_inicio': '31/12/2026 00:00', 'data_hora_fim': '31/12/2026 23:59'}, {'nome': 'Feriado', 'barbeiro_id': 1, 'data_hora_inicio': '25/12/2026 00:00', 'data_hora_fim': '25/12/2026 23:59'}]
+23/12/2026 : 20:46:45 | INFO | CHAMADA | listar_agendamentos_dia | args=() kwargs={'data': '24/12/2026'}
+23/12/2026 : 20:46:45 | ERROR | ERRO  | listar_agendamentos_dia
+Traceback (most recent call last):
+  File "C:\Users\igorj\OneDrive\Documentos\VsCode\ConsultaDB\loggs\decorators.py", line 11, in wrapper
+    resultado = func(*args, **kwargs)
+  File "C:\Users\igorj\OneDrive\Documentos\VsCode\ConsultaDB\tools\agendamentos.py", line 258, in listar_agendamentos_dia
+    return agendamentos
+           ^^^^^^^^^^^^
+UnboundLocalError: cannot access local variable 'agendamentos' where it is not associated with a value
+23/12/2026 : 20:49:14 | INFO | CHAMADA | listar_agendamentos_dia | args=() kwargs={'data': '25/12/2026'}
+23/12/2026 : 20:49:16 | INFO | OK        | listar_agendamentos_dia | 2215 ms | retorno=[]
+23/12/2026 : 20:53:44 | INFO | CHAMADA | adicionar_cliente | args=() kwargs={'nome': 'Rodrigo Cardoso', 'email': 'rodrigo.cardoso@email.com', 'telefone': '72015953836', 'data_nascimento': '01/01/1990'}
+23/12/2026 : 20:53:46 | INFO | OK        | adicionar_cliente | 1872 ms | retorno=Dado inserido com sucesso!
+23/12/2026 : 20:56:57 | INFO | CHAMADA | buscar_cliente_pelo_nome | args=() kwargs={'nome': 'Rodrigo Cardoso'}
+23/12/2026 : 20:56:57 | INFO | CHAMADA | listar_servicos | args=() kwargs={}
+23/12/2026 : 20:56:57 | INFO | CHAMADA | listar_barbeiros | args=() kwargs={}
+23/12/2026 : 20:56:59 | INFO | OK        | listar_servicos | 1792 ms | retorno=[{'id': 1, 'nome': 'Cabelo', 'duracao_minutos': 40, 'preco': 25}, {'id': 2, 'nome': 'Sobrancelha', 'duracao_minutos': 5, 'preco': 10}]
+23/12/2026 : 20:56:59 | INFO | OK        | buscar_cliente_pelo_nome | 1826 ms | retorno=[{'nome': 'Rodrigo Cardoso', 'email': 'rodrigo.cardoso@email.com', 'telefone': '72015953836', 'ativo': True}]
+23/12/2026 : 20:56:59 | INFO | OK        | listar_barbeiros | 1781 ms | retorno=[{'id': 1, 'nome': 'Picheira', 'ativo': True}]
+23/12/2026 : 20:57:50 | INFO | CHAMADA | agendar_servico | args=() kwargs={'id_cliente': 2, 'barbeiro_id': 1, 'servico': 1, 'data_hora_inicio': '29/12/2026 12:00', 'data_hora_fim': '29/12/2026 12:40'}
+23/12/2026 : 20:57:52 | INFO | OK        | agendar_servico | 1335 ms | retorno=Agendamento inserido com sucesso!
+23/12/2026 : 20:58:27 | INFO | CHAMADA | agendar_servico | args=() kwargs={'id_cliente': 2, 'barbeiro_id': 1, 'servico': 2, 'data_hora_inicio': '29/12/2026 12:40', 'data_hora_fim': '29/12/2026 12:45'}
+23/12/2026 : 20:58:28 | INFO | OK        | agendar_servico | 1586 ms | retorno=Agendamento inserido com sucesso!
+23/12/2026 : 20:59:49 | INFO | CHAMADA | listar_agendamentos_dia | args=() kwargs={'data': '22/12/2026'}
+23/12/2026 : 20:59:51 | INFO | OK        | listar_agendamentos_dia | 1682 ms | retorno=[{'id': 1, 'id_cliente': 1, 'barbeiro_id': 1, 'data_hora_inicio': '22/12/2026 08:00', 'data_hora_fim': '22/12/2026 08:40', 'status': 'Confirmado', 'servico_id': 1}]
+23/12/2026 : 21:00:32 | INFO | CHAMADA | concluir_agendamento | args=() kwargs={'id': 1}
+23/12/2026 : 21:00:34 | INFO | OK        | concluir_agendamento | 1450 ms | retorno=Agendamento concluído!
