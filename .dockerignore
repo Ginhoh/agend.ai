@@ -19,7 +19,4 @@ __pycache__/
 .vscode/
 .idea/
 
-# Arquivos do próprio Docker
-Dockerfile
-docker-compose.yml
-.dockerignore
+.env

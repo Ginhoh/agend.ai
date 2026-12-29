@@ -10,17 +10,19 @@ from datetime import datetime
 
 # Memória
 import asyncio
+import os
+import sys
 from pathlib import Path
 from langgraph.checkpoint.sqlite.aio import AsyncSqliteSaver
 
 load_dotenv()
 
-CHECKPOINT_DB = str(Path(__file__).resolve().parent / "checkpoints.db")
+CHECKPOINT_DB = os.getenv("CHECKPOINT_DB") or str(Path(__file__).resolve().parent / "checkpoints.db")
 
 with open('agent/system_prompt.md', 'r', encoding='utf-8') as file:
     PROMPT = file.read()
 
-async def main(command):
+async def main(command, thread_id):
     @tool
     def get_data():
          """Quando precisar consultar a data atual, utilize essa função. 
@@ -34,9 +36,11 @@ async def main(command):
 
     client = MultiServerMCPClient({
             'agend.ai': {
-                'command': 'python',
+                'command': sys.executable,
                 'args': ['server.py'],
                 'transport': 'stdio',
+                # o cliente MCP não repassa as variáveis de ambiente sozinho
+                'env': dict(os.environ),
             }
         })
 
@@ -54,7 +58,7 @@ async def main(command):
         async def chat(mensagem: str) -> str:
             resposta = await agente.ainvoke(
                 { 'messages': [{'role': 'user', 'content': mensagem}]}, #Executar de manera assíncrona
-                {'configurable': {'thread_id': 'teste:agenda-1'}}, # configuração exigida para manter contexto
+                {'configurable': {'thread_id': thread_id}}, # configuração exigida para manter contexto
             )
             resultado = resposta['messages'][-1].content
 
